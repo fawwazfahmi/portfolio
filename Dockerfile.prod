@@ -1,0 +1,25 @@
+# Production Dockerfile - uses pre-built dist/
+FROM node:20-slim
+
+WORKDIR /app
+
+# Copy package files and install production deps only
+COPY package*.json ./
+RUN npm install --omit=dev
+
+# Copy pre-built dist folder
+COPY dist ./dist
+
+# Copy public folder for static assets
+COPY public ./public
+
+# Copy custom server wrapper
+COPY server-start.js ./
+
+# Set environment variables for server binding
+ENV HOST=0.0.0.0
+ENV PORT=3000
+
+EXPOSE 3000
+
+CMD ["node", "server-start.js"]

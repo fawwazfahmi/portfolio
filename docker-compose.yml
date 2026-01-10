@@ -1,11 +1,23 @@
-version: "3.8"
-
 services:
   portfolio:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
     container_name: portfolio
     restart: always
-    ports:
-      - "3000:3000" # maps container:host
     environment:
       - NODE_ENV=production
+      - RESEND_API_KEY=${RESEND_API_KEY}
+      - VITE_GA4_ID=${VITE_GA4_ID}
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.portfolio.rule=Host(`fawwaz.fun`) || Host(`www.fawwaz.fun`)"
+      - "traefik.http.routers.portfolio.entrypoints=websecure"
+      - "traefik.http.routers.portfolio.tls.certresolver=letsencrypt"
+      - "traefik.http.services.portfolio.loadbalancer.server.port=3000"
+
+networks:
+  web:
+    external: true
