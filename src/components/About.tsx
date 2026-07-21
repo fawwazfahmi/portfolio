@@ -1,3 +1,4 @@
+import { MapPin, Languages, Clock } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import FadeIn from "./FadeIn";
 import { useLanguage } from "~/context/LanguageContext";
@@ -13,9 +14,9 @@ export default function About({ index }: { index?: string }) {
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
     const meta = [
-        t("aboutHome.metaLocation"),
-        t("aboutHome.metaLanguages"),
-        t("aboutHome.metaReply"),
+        { Icon: MapPin, text: t("aboutHome.metaLocation") },
+        { Icon: Languages, text: t("aboutHome.metaLanguages") },
+        { Icon: Clock, text: t("aboutHome.metaReply") },
     ];
 
     // The prototype alternates paper / band down the page; About is a band
@@ -51,24 +52,29 @@ export default function About({ index }: { index?: string }) {
 
                 <div className="min-w-0">
                     <FadeIn index={1}>
-                        <div className="space-y-5 font-mono text-base leading-[1.75] text-body-soft">
-                            <p>{t("aboutHome.p1")}</p>
-                            <p>{t("aboutHome.p2")}</p>
-                            <p>{t("aboutHome.p3")}</p>
+                        <div className="max-w-[640px]">
+                            <p className="font-display text-[24px] font-normal leading-[1.45] tracking-[-0.01em] text-ink text-pretty">
+                                {t("aboutHome.p1")}
+                            </p>
+                            <p className="mt-[22px] text-sm leading-[1.75] text-body-soft">
+                                {t("aboutHome.p2")}
+                            </p>
+                            <p className="mt-[22px] text-sm leading-[1.75] text-body-soft">
+                                {t("aboutHome.p3")}
+                            </p>
                         </div>
                     </FadeIn>
 
                     <FadeIn index={2}>
-                        <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
-                            {meta.map((item) => (
-                                <li
-                                    key={item}
-                                    className="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-muted-2"
-                                >
-                                    <span aria-hidden="true" className="text-accent">
-                                        //
-                                    </span>
-                                    {item}
+                        <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
+                            {meta.map(({ Icon, text }) => (
+                                <li key={text} className="flex items-center gap-2.5 text-[13px] text-body">
+                                    <Icon
+                                        aria-hidden="true"
+                                        className="h-3.5 w-3.5 shrink-0 text-accent"
+                                        strokeWidth={2.2}
+                                    />
+                                    {text}
                                 </li>
                             ))}
                         </ul>

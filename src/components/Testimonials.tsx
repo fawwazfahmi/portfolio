@@ -29,7 +29,12 @@ export default function Testimonials({ index }: { index?: string }) {
                         return (
                             <FadeIn key={localized.name} index={idx} className="h-full">
                                 <figure className="flex h-full flex-col rounded-xl border border-line bg-card px-[26px] py-7">
-                                    <Quote className="h-[18px] w-[18px] text-[#c3bdae]" aria-hidden="true" />
+                                    <Quote
+                                        className="h-[18px] w-[18px] rotate-180 text-[#c3bdae]"
+                                        fill="currentColor"
+                                        strokeWidth={0}
+                                        aria-hidden="true"
+                                    />
 
                                     <blockquote className="mt-4 flex-1 font-mono text-sm leading-[1.7] text-body">
                                         {localized.description}
