@@ -1,5 +1,6 @@
 import React from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { StructuredData, breadcrumbSchema } from '~/components/StructuredData'
 import FadeIn from "~/components/FadeIn";
 import SectionHeader from "~/components/SectionHeader";
 import AsciiFrame from "~/components/AsciiFrame";
@@ -41,6 +42,12 @@ function About() {
 
     return (
         <div className="min-h-screen bg-background">
+
+        <StructuredData
+
+          data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'About', url: '/about' }])}
+
+        />
             <div className="px-6 lg:px-[20vw] py-16">
                 {/* Profile + System Overview - same row */}
                 <div className="flex flex-col lg:flex-row gap-8 mb-16">

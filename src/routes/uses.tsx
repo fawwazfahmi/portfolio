@@ -1,5 +1,6 @@
 import React from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { StructuredData, breadcrumbSchema } from '~/components/StructuredData'
 import FadeIn from "~/components/FadeIn";
 import SectionHeader from "~/components/SectionHeader";
 import AsciiFrame from "~/components/AsciiFrame";
@@ -57,6 +58,12 @@ function Uses() {
 
     return (
         <div className="min-h-screen bg-background text-foreground">
+
+        <StructuredData
+
+          data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: 'Uses', url: '/uses' }])}
+
+        />
             <div className="px-6 lg:px-[20vw] py-16">
                 <SectionHeader
                     title={t("section.uses")}

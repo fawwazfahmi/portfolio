@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { StructuredData, breadcrumbSchema } from '~/components/StructuredData'
 import FadeIn from "~/components/FadeIn";
 import { TechChip, Placeholder, ProjectMeta } from "~/components/FeaturedProject";
 import { projects, getLocalizedProject } from "~/lib/projects";
@@ -132,6 +133,12 @@ function Projects() {
 
     return (
         <div className="min-h-screen bg-paper">
+            <StructuredData
+                data={breadcrumbSchema([
+                    { name: "Home", url: "/" },
+                    { name: "Projects", url: "/projects" },
+                ])}
+            />
             {figmaTarget && <FigmaDialog target={figmaTarget} onClose={closeFigma} />}
 
             <div>

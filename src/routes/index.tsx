@@ -1,4 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { StructuredData, faqSchema } from '~/components/StructuredData'
+import { faqData, getLocalizedFAQ } from '~/lib/faq'
 import Hero from '~/components/Hero'
 import About from '~/components/About'
 import Services from '~/components/Services'
@@ -31,6 +33,15 @@ function Home() {
   return (
     <div className="flex flex-col w-full">
       <Hero />
+      {/* Mirrors the visible FAQ section; Google requires markup to match content. */}
+      <StructuredData
+        data={faqSchema(
+          faqData.map((f) => {
+            const l = getLocalizedFAQ(f, 'en')
+            return { question: l.question, answer: l.answer }
+          })
+        )}
+      />
       <About index="01" />
       <Services index="02" />
       <FeaturedProject index="03" />

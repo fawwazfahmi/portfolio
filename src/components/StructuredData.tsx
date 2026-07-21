@@ -54,6 +54,24 @@ export const breadcrumbSchema = (items: { name: string; url: string }[]) => ({
 });
 
 // Component to render structured data as script tag
+/**
+ * FAQPage, generated from the same data the FAQ section renders so the two can
+ * never drift — Google requires the markup to match visible page content.
+ *
+ * Note: since Aug 2023 Google only *displays* FAQ rich results for authoritative
+ * government and health sites. This still validates and helps Google understand
+ * the page, but do not expect FAQ snippets in the SERP for a portfolio.
+ */
+export const faqSchema = (items: { question: string; answer: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((i) => ({
+    "@type": "Question",
+    name: i.question,
+    acceptedAnswer: { "@type": "Answer", text: i.answer },
+  })),
+});
+
 export function StructuredData({ data }: { data: object | object[] }) {
     const schemas = Array.isArray(data) ? data : [data];
 
