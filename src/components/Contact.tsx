@@ -13,12 +13,33 @@ type FormErrors = {
     message?: string;
 };
 
+/**
+ * The form lives on the one dark surface of the site, so the inputs get their
+ * own slightly-raised well (`#232219`) rather than sitting transparent on the
+ * panel. Focus is shown by both a brightened border and an offset ring, so it
+ * survives forced-colours and does not rely on the green alone.
+ */
 const fieldClass = (hasError: boolean) =>
     [
-        "w-full rounded-[7px] border bg-transparent px-4 py-3 font-mono text-sm text-paper",
-        "placeholder:text-[#6b675d] outline-none transition-colors",
-        hasError ? "border-[#a45b4e] focus:border-[#a45b4e]" : "border-[#3a3934] focus:border-accent-light",
+        "w-full rounded-[7px] border bg-[#232219] px-4 py-3 font-mono text-sm text-paper",
+        "placeholder:text-[#6b675d] transition-colors",
+        hasError
+            ? "border-[#a45b4e] focus:border-[#c07b6c] focus:shadow-[0_0_0_3px_rgba(196,123,108,0.35)]"
+            : "border-[#3a3934] hover:border-[#4a493f] focus:border-accent-light focus:shadow-[0_0_0_3px_rgba(127,181,149,0.3)]",
     ].join(" ");
+
+/** Shared label row: the field name plus a spelled-out "required" marker. */
+function FieldLabel({ htmlFor, children, required }: { htmlFor: string; children: React.ReactNode; required: string }) {
+    return (
+        <label
+            htmlFor={htmlFor}
+            className="flex items-baseline gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#a5a094]"
+        >
+            {children}
+            <span className="text-[9px] normal-case tracking-[0.1em] text-[#7d786c]">{`(${required})`}</span>
+        </label>
+    );
+}
 
 export default function Contact({ index }: { index?: string }) {
     const { language } = useLanguage();
@@ -156,19 +177,23 @@ export default function Contact({ index }: { index?: string }) {
 
                         {/* The prototype stops at the two buttons; the live site
                             keeps its working contact form, restyled for the panel. */}
-                        <form onSubmit={handleSubmit} className="mt-12 max-w-[640px] border-t border-[#2f2e28] pt-10">
+                        <form
+                            onSubmit={handleSubmit}
+                            noValidate
+                            className="mt-12 max-w-[640px] rounded-xl border border-[#2f2e28] bg-[#191811] p-6 nav:p-8"
+                        >
                             <h3 className="font-mono text-xs tracking-[0.14em] text-accent-light">
                                 {t("contact.sendMessage")}
                             </h3>
+                            <p className="mt-2.5 font-mono text-[12.5px] leading-[1.7] text-[#9a958a]">
+                                {t("contact.formIntro")}
+                            </p>
 
-                            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
                                 <div>
-                                    <label
-                                        htmlFor="contact-name"
-                                        className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
-                                    >
+                                    <FieldLabel htmlFor="contact-name" required={t("contact.required")}>
                                         {t("contact.name")}
-                                    </label>
+                                    </FieldLabel>
                                     <input
                                         id="contact-name"
                                         name="name"
@@ -176,21 +201,22 @@ export default function Contact({ index }: { index?: string }) {
                                         onChange={handleChange}
                                         onBlur={handleBlur}
                                         placeholder={t("contact.namePlaceholder")}
+                                        aria-required="true"
                                         aria-invalid={Boolean(errors.name && touched.name)}
+                                        aria-describedby={errors.name && touched.name ? "contact-name-error" : undefined}
                                         className={`mt-2 ${fieldClass(Boolean(errors.name && touched.name))}`}
                                     />
                                     {errors.name && touched.name && (
-                                        <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.name}</p>
+                                        <p id="contact-name-error" className="mt-2 font-mono text-[11px] leading-[1.5] text-[#e0a294]">
+                                            {">> "}{errors.name}
+                                        </p>
                                     )}
                                 </div>
 
                                 <div>
-                                    <label
-                                        htmlFor="contact-email"
-                                        className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
-                                    >
+                                    <FieldLabel htmlFor="contact-email" required={t("contact.required")}>
                                         {t("contact.email")}
-                                    </label>
+                                    </FieldLabel>
                                     <input
                                         id="contact-email"
                                         name="email"
@@ -199,22 +225,23 @@ export default function Contact({ index }: { index?: string }) {
                                         onChange={handleChange}
                                         onBlur={handleBlur}
                                         placeholder={t("contact.emailPlaceholder")}
+                                        aria-required="true"
                                         aria-invalid={Boolean(errors.email && touched.email)}
+                                        aria-describedby={errors.email && touched.email ? "contact-email-error" : undefined}
                                         className={`mt-2 ${fieldClass(Boolean(errors.email && touched.email))}`}
                                     />
                                     {errors.email && touched.email && (
-                                        <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.email}</p>
+                                        <p id="contact-email-error" className="mt-2 font-mono text-[11px] leading-[1.5] text-[#e0a294]">
+                                            {">> "}{errors.email}
+                                        </p>
                                     )}
                                 </div>
                             </div>
 
                             <div className="mt-5">
-                                <label
-                                    htmlFor="contact-message"
-                                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
-                                >
+                                <FieldLabel htmlFor="contact-message" required={t("contact.required")}>
                                     {t("contact.message")}
-                                </label>
+                                </FieldLabel>
                                 <textarea
                                     id="contact-message"
                                     name="message"
@@ -223,29 +250,52 @@ export default function Contact({ index }: { index?: string }) {
                                     onBlur={handleBlur}
                                     rows={5}
                                     placeholder={t("contact.messagePlaceholder")}
+                                    aria-required="true"
                                     aria-invalid={Boolean(errors.message && touched.message)}
-                                    className={`mt-2 resize-none ${fieldClass(Boolean(errors.message && touched.message))}`}
+                                    aria-describedby={errors.message && touched.message ? "contact-message-error" : undefined}
+                                    className={`mt-2 resize-y ${fieldClass(Boolean(errors.message && touched.message))}`}
                                 />
                                 {errors.message && touched.message && (
-                                    <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.message}</p>
+                                    <p id="contact-message-error" className="mt-2 font-mono text-[11px] leading-[1.5] text-[#e0a294]">
+                                        {">> "}{errors.message}
+                                    </p>
                                 )}
                             </div>
 
-                            <button
-                                type="submit"
-                                disabled={isSubmitting || !isFormValid()}
-                                className="mt-6 inline-flex items-center gap-2 rounded-[7px] bg-accent px-[26px] py-[13px] font-mono text-[13px] font-semibold tracking-[0.06em] text-[#06170e] transition-colors hover:bg-accent-light disabled:cursor-not-allowed disabled:opacity-50"
-                            >
-                                {isSubmitting ? (
-                                    <>{">> "}{t("contact.transmitting")}</>
-                                ) : (
-                                    <>
-                                        {">> "}
-                                        {t("contact.submit")}
-                                        <Send className="h-4 w-4" aria-hidden="true" />
-                                    </>
+                            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[#2f2e28] pt-6">
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting || !isFormValid()}
+                                    aria-describedby={!isSubmitting && !isFormValid() ? "contact-submit-hint" : undefined}
+                                    className="inline-flex items-center gap-2 rounded-[7px] bg-accent px-[26px] py-[13px] font-mono text-[13px] font-semibold tracking-[0.06em] text-[#06170e] transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light disabled:cursor-not-allowed disabled:border disabled:border-dashed disabled:border-[#4a493f] disabled:bg-transparent disabled:text-[#8f8a7e]"
+                                >
+                                    {isSubmitting ? (
+                                        <>{">> "}{t("contact.transmitting")}</>
+                                    ) : (
+                                        <>
+                                            {">> "}
+                                            {t("contact.submit")}
+                                            <Send className="h-4 w-4" aria-hidden="true" />
+                                        </>
+                                    )}
+                                </button>
+
+                                {!isSubmitting && !isFormValid() && (
+                                    <p id="contact-submit-hint" className="font-mono text-[11.5px] leading-[1.5] text-[#8f8a7e]">
+                                        {t("contact.disabledHint")}
+                                    </p>
                                 )}
-                            </button>
+                            </div>
+
+                            <p className="mt-5 font-mono text-[11.5px] leading-[1.6] text-[#7d786c]">
+                                {t("contact.orEmailDirect")}{" "}
+                                <a
+                                    href={`mailto:${contactEmail}`}
+                                    className="text-accent-light underline underline-offset-[3px] transition-colors hover:text-paper"
+                                >
+                                    {contactEmail}
+                                </a>
+                            </p>
                         </form>
                     </div>
                 </div>

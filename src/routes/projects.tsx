@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import FadeIn from "~/components/FadeIn";
-import SectionHeader from "~/components/SectionHeader";
-import AsciiFrame from "~/components/AsciiFrame";
+import { TechChip, Placeholder, ProjectMeta } from "~/components/FeaturedProject";
 import { projects, getLocalizedProject } from "~/lib/projects";
 import { ExternalLink, Github, Play, X } from "lucide-react";
 import { useLanguage } from "~/context/LanguageContext";
@@ -25,174 +24,271 @@ export const Route = createFileRoute("/projects")({
     component: Projects,
 });
 
+type FigmaTarget = { url: string; title: string; marker: string };
+
+/**
+ * The Figma embed, lifted into a paper-theme dialog.
+ *
+ * Only mounted while a project is open, so nothing here runs during SSR.
+ * Escape closes it, focus moves to the close button on open and returns to the
+ * trigger on close, and background scrolling is locked while it is up.
+ */
+function FigmaDialog({ target, onClose }: { target: FigmaTarget; onClose: () => void }) {
+    const { language } = useLanguage();
+    const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
+    const closeRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") onClose();
+        };
+        // StrictMode double-mounts in dev: add/remove pair is symmetric, and the
+        // original overflow is captured per-mount so it always restores cleanly.
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        document.addEventListener("keydown", onKeyDown);
+        closeRef.current?.focus();
+
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.body.style.overflow = previousOverflow;
+        };
+    }, [onClose]);
+
+    return (
+        <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 nav:p-8"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="figma-dialog-title"
+            onClick={onClose}
+        >
+            <div aria-hidden="true" className="absolute inset-0 bg-ink/70 backdrop-blur-[2px]" />
+
+            <div
+                className="relative flex h-full max-h-[92vh] w-full max-w-[1120px] flex-col overflow-hidden rounded-xl border border-line-strong bg-card shadow-[0_40px_90px_-40px_rgba(28,27,23,0.65)]"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <div className="flex shrink-0 items-center gap-4 border-b border-line bg-panel px-4 py-3 nav:px-6">
+                    <div className="min-w-0">
+                        <p className="font-mono text-[11px] tracking-[0.12em] text-accent">
+                            {target.marker} · {t("projects.designPreview")}
+                        </p>
+                        <h2
+                            id="figma-dialog-title"
+                            className="mt-0.5 truncate font-display text-[17px] font-semibold text-ink"
+                        >
+                            {target.title}
+                        </h2>
+                    </div>
+
+                    <div className="ml-auto flex shrink-0 items-center gap-2">
+                        <a
+                            href={target.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hidden items-center gap-2 rounded-[7px] border border-line-strong px-3.5 py-2 font-mono text-[11px] tracking-[0.08em] text-body no-underline transition-colors hover:bg-band nav:inline-flex"
+                        >
+                            {t("projects.openInFigma")}
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                        <button
+                            ref={closeRef}
+                            type="button"
+                            onClick={onClose}
+                            aria-label={t("projects.closePreview")}
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-[7px] border border-line-strong text-body transition-colors hover:bg-band hover:text-ink"
+                        >
+                            <X className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                    </div>
+                </div>
+
+                <div className="min-h-0 flex-1 bg-band">
+                    <iframe
+                        src={target.url}
+                        title={`${target.title} — ${t("projects.designPreview")}`}
+                        className="h-full w-full border-0"
+                        allowFullScreen
+                    />
+                </div>
+            </div>
+        </div>
+    );
+}
+
 function Projects() {
     const { language } = useLanguage();
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
-    const [figmaModal, setFigmaModal] = useState<{ url: string; title: string } | null>(null);
+    const [figmaTarget, setFigmaTarget] = useState<FigmaTarget | null>(null);
+    // Focus is handed back to whichever button opened the dialog.
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+    const closeFigma = useCallback(() => {
+        setFigmaTarget(null);
+        triggerRef.current?.focus();
+        triggerRef.current = null;
+    }, []);
 
     return (
-        <div className="min-h-screen bg-background">
-            {/* Figma Modal */}
-            {figmaModal && (
-                <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
-                    onClick={() => setFigmaModal(null)}
-                >
-                    {/* Backdrop */}
-                    <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
+        <div className="min-h-screen bg-paper">
+            {figmaTarget && <FigmaDialog target={figmaTarget} onClose={closeFigma} />}
 
-                    {/* Modal Content */}
-                    <div
-                        className="relative flex flex-col w-full max-w-[95vw] h-[90vh] bg-background border border-foreground/20 overflow-hidden"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Modal Header */}
-                        <div className="flex-shrink-0 flex items-center justify-between p-4 border-b border-foreground/10 bg-zinc-900">
-                            <div className="flex items-center gap-3">
-                                <span className="font-mono text-xs text-pink-500">{">"}</span>
-                                <span className="font-press-start text-[10px] text-foreground uppercase">
-                                    {figmaModal.title}
-                                </span>
-                            </div>
-                            <button
-                                onClick={() => setFigmaModal(null)}
-                                className="p-2 text-muted-foreground hover:text-pink-500 hover:bg-foreground/5 active:text-pink-500 active:bg-foreground/5 transition-colors"
-                            >
-                                <X size={20} />
-                            </button>
-                        </div>
+            <main>
+                {/* Page header */}
+                <section className="mx-auto max-w-[1120px] px-[22px] pt-[52px] pb-10 nav:px-10 nav:pt-[78px] nav:pb-12">
+                    <FadeIn onMount index={0}>
+                        <p className="font-mono text-xs tracking-[0.14em] text-accent">
+                            {t("projectsPage.eyebrow")}
+                        </p>
+                    </FadeIn>
 
-                        {/* Figma Embed */}
-                        <div className="flex-1 min-h-0">
-                            <iframe
-                                src={figmaModal.url}
-                                className="w-full h-full border-0"
-                                allowFullScreen
-                            />
+                    <FadeIn onMount index={1}>
+                        <h1
+                            className="mt-3.5 max-w-[820px] font-display text-[38px] font-semibold leading-[1.05] tracking-[-0.025em] text-ink nav:text-[60px]"
+                            style={{ textWrap: "balance" } as React.CSSProperties}
+                        >
+                            {t("projectsPage.title")}
+                        </h1>
+                    </FadeIn>
+
+                    <FadeIn onMount index={2}>
+                        <p className="mt-6 max-w-[600px] font-mono text-[15px] leading-[1.75] text-body-soft">
+                            {t("projectsPage.subtitle")}
+                        </p>
+                    </FadeIn>
+
+                    <FadeIn onMount index={3}>
+                        <p className="mt-8 border-t border-line pt-5 font-mono text-[11px] tracking-[0.16em] text-muted-2">
+                            {String(projects.length).padStart(2, "0")} {t("projectsPage.countLabel")}
+                        </p>
+                    </FadeIn>
+                </section>
+
+                {/* Full catalogue */}
+                <section className="border-t border-line-soft bg-band">
+                    <div className="mx-auto max-w-[1120px] px-[22px] py-12 nav:px-10 nav:py-[72px]">
+                        <div className="grid grid-cols-1 gap-[22px]">
+                            {projects.map((project, idx) => {
+                                const localized = getLocalizedProject(project, language);
+                                const marker = `PRJ.${String(idx).padStart(2, "0")}`;
+
+                                return (
+                                    <FadeIn key={project.title} index={idx} as="article">
+                                        <div className="grid h-full grid-cols-1 overflow-hidden rounded-xl border border-line bg-card nav:grid-cols-[0.85fr_1.15fr]">
+                                            {project.coverImage ? (
+                                                <div className="flex min-h-[220px] items-center justify-center bg-[repeating-linear-gradient(45deg,#e4e0d6,#e4e0d6_9px,#ded9cd_9px,#ded9cd_18px)] p-7">
+                                                    <img
+                                                        src={project.coverImage}
+                                                        alt={project.title}
+                                                        loading="lazy"
+                                                        className="max-h-[240px] w-full object-contain"
+                                                    />
+                                                </div>
+                                            ) : (
+                                                <Placeholder className="min-h-[180px] nav:min-h-[220px]">
+                                                    <span className="font-mono text-[11px] tracking-[0.14em] text-muted-2">
+                                                        {t("projectsPage.noCover")}
+                                                    </span>
+                                                </Placeholder>
+                                            )}
+
+                                            <div className="flex min-w-0 flex-col px-6 py-7 nav:px-9 nav:py-9">
+                                                <div className="flex flex-wrap items-center gap-2.5">
+                                                    <ProjectMeta project={project} idx={idx} language={language} />
+                                                    {project.featured && (
+                                                        <span className="rounded-[5px] border border-line-strong px-[7px] py-0.5 font-mono text-[10px] tracking-[0.12em] text-muted-2">
+                                                            {t("projectsPage.featured")}
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <h2 className="mt-2.5 font-display text-[24px] font-semibold tracking-[-0.01em] text-ink nav:text-[27px]">
+                                                    {project.title}
+                                                </h2>
+
+                                                <p className="mt-3 font-mono text-[13.5px] leading-[1.65] text-body-soft">
+                                                    {localized.description}
+                                                </p>
+
+                                                {localized.points && localized.points.length > 0 && (
+                                                    <div className="mt-6">
+                                                        <p className="font-mono text-[11px] tracking-[0.14em] text-muted-2">
+                                                            {t("projects.keyFeatures")}
+                                                        </p>
+                                                        <ul className="mt-3 space-y-2">
+                                                            {localized.points.map((point) => (
+                                                                <li
+                                                                    key={point}
+                                                                    className="flex gap-2.5 font-mono text-[13px] leading-[1.6] text-muted"
+                                                                >
+                                                                    <span aria-hidden="true" className="shrink-0 text-accent">
+                                                                        {"»"}
+                                                                    </span>
+                                                                    <span className="min-w-0">{point}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                )}
+
+                                                <div className="mt-6 flex flex-wrap gap-2">
+                                                    {localized.stack.map((tech) => (
+                                                        <TechChip key={tech} tech={tech} />
+                                                    ))}
+                                                </div>
+
+                                                {(project.figmaUrl || project.githubUrl) && (
+                                                    <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                                                        {project.figmaUrl && (
+                                                            <>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={(event) => {
+                                                                        triggerRef.current = event.currentTarget;
+                                                                        setFigmaTarget({
+                                                                            url: project.figmaUrl!,
+                                                                            title: project.title,
+                                                                            marker,
+                                                                        });
+                                                                    }}
+                                                                    className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[18px] py-[11px] font-mono text-[12px] font-semibold tracking-[0.06em] text-paper transition-colors hover:bg-body"
+                                                                >
+                                                                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                                                                    {t("projects.previewDesign")}
+                                                                </button>
+                                                                <a
+                                                                    href={project.figmaUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="inline-flex items-center gap-2 rounded-[7px] border border-line-strong px-[18px] py-[11px] font-mono text-[12px] tracking-[0.06em] text-body no-underline transition-colors hover:bg-band hover:text-ink"
+                                                                >
+                                                                    {t("projects.openInFigma")}
+                                                                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                                                                </a>
+                                                            </>
+                                                        )}
+                                                        {project.githubUrl && (
+                                                            <a
+                                                                href={project.githubUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="inline-flex items-center gap-2 rounded-[7px] border border-line-strong px-[18px] py-[11px] font-mono text-[12px] tracking-[0.06em] text-body no-underline transition-colors hover:bg-band hover:text-ink"
+                                                            >
+                                                                {t("projects.sourceCode")}
+                                                                <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                                                            </a>
+                                                        )}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </FadeIn>
+                                );
+                            })}
                         </div>
                     </div>
-                </div>
-            )}
-            <main className="px-6 lg:px-[20vw] py-16">
-                <SectionHeader
-                    title={t("section.projects")}
-                    subtitle={t("section.projects.subtitle")}
-                    ascii={`╔════════════╗\n║ PROJECTS   ║\n╚════════════╝`}
-                />
-
-                <div className="mt-16 space-y-8">
-                    {projects.map((project, idx) => {
-                        const localized = getLocalizedProject(project, language);
-
-                        return (
-                            <FadeIn key={project.title} index={idx}>
-                                <AsciiFrame
-                                    tint={idx}
-                                    title={`PRJ.${String(idx + 1).padStart(2, "0")}`}
-                                    className="bg-background group/project hover:border-pink-500/30 active:border-pink-500/30 transition-colors"
-                                >
-                                    {/* Cover Image - Full Width with padding */}
-                                    {project.coverImage && (
-                                        <div className="p-2 pb-0">
-                                            <div className="aspect-[2800/1080] overflow-hidden border border-foreground/10 bg-zinc-800 flex items-center justify-center">
-                                                <img
-                                                    src={project.coverImage}
-                                                    alt={project.title}
-                                                    loading="lazy"
-                                                    className="w-full h-full object-contain grayscale group-hover/project:grayscale-0 group-active/project:grayscale-0 transition-all duration-500"
-                                                />
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* Content */}
-                                    <div className="p-6 md:p-8 space-y-4">
-                                        {/* Title */}
-                                        <div className="flex items-center justify-between gap-4">
-                                            <h3 className="font-press-start text-lg uppercase group-hover/project:text-pink-500 group-active/project:text-pink-500 transition-colors">
-                                                {project.title}
-                                            </h3>
-                                            {project.featured && (
-                                                <span className="font-mono text-[10px] text-pink-500 border border-pink-500/30 px-2 py-0.5 shrink-0">
-                                                    FEATURED
-                                                </span>
-                                            )}
-                                        </div>
-
-                                        {/* Description */}
-                                        <p className="font-mono text-sm text-muted-foreground leading-relaxed">
-                                            {localized.description}
-                                        </p>
-
-                                        {/* Key Features */}
-                                        {localized.points && localized.points.length > 0 && (
-                                            <div className="space-y-2 pt-2">
-                                                <span className="font-mono text-xs text-muted-foreground/50">
-                                                    {t("projects.keyFeatures")}
-                                                </span>
-                                                {localized.points.map((point, i) => (
-                                                    <div key={i} className="flex gap-3 text-sm text-muted-foreground/80">
-                                                        <span className="text-pink-500/50 shrink-0">{">>"}</span>
-                                                        <span>{point}</span>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        {/* Tech Stack */}
-                                        <div className="flex flex-wrap gap-2 pt-4 border-t border-dashed border-foreground/10">
-                                            {localized.stack.map((tech) => (
-                                                <span
-                                                    key={tech}
-                                                    className="font-mono text-xs text-muted-foreground/60 hover:text-pink-500 active:text-pink-500 transition-colors px-2 py-1 border border-foreground/10"
-                                                >
-                                                    {tech}
-                                                </span>
-                                            ))}
-                                        </div>
-
-                                        {/* Actions */}
-                                        {(project.figmaUrl || project.githubUrl) && (
-                                            <div className="flex flex-wrap gap-3 pt-4">
-                                                {project.figmaUrl && (
-                                                    <>
-                                                        <button
-                                                            onClick={() => setFigmaModal({ url: project.figmaUrl!, title: project.title })}
-                                                            className="inline-flex items-center gap-2 font-press-start text-[10px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white px-4 py-2 transition-colors"
-                                                        >
-                                                            <Play size={12} />
-                                                            {language === "en" ? "INTERACTIVE" : "INTERAKTIF"}
-                                                        </button>
-                                                        <a
-                                                            href={project.figmaUrl}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="inline-flex items-center gap-2 font-press-start text-[10px] border border-foreground/20 hover:border-pink-500 hover:text-pink-500 active:border-pink-500 active:text-pink-500 px-4 py-2 transition-colors"
-                                                        >
-                                                            {language === "en" ? "OPEN_FIGMA" : "BUKA_FIGMA"}
-                                                            <ExternalLink size={12} />
-                                                        </a>
-                                                    </>
-                                                )}
-                                                {project.githubUrl && (
-                                                    <a
-                                                        href={project.githubUrl}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-2 font-press-start text-[10px] border border-foreground/20 hover:border-pink-500 hover:text-pink-500 active:border-pink-500 active:text-pink-500 px-4 py-2 transition-colors"
-                                                    >
-                                                        {t("projects.sourceCode")}
-                                                        <Github size={12} />
-                                                    </a>
-                                                )}
-                                            </div>
-                                        )}
-                                    </div>
-                                </AsciiFrame>
-                            </FadeIn>
-                        );
-                    })}
-                </div>
+                </section>
             </main>
         </div>
     );

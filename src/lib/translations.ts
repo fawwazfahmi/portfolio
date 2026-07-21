@@ -113,6 +113,10 @@ export const translations = {
         "contact.headline": "Got an app or website to build? Let's get it shipped.",
         "contact.body": "Tell me what you're building and your rough timeline. Whether it's a mobile app, a landing page, or a full system, I'll reply within 24 hours to set up a call — no obligation, no hard sell.",
         "contact.emailMe": "EMAIL ME",
+        "contact.formIntro": "Or send it straight from here — all three fields are required.",
+        "contact.required": "required",
+        "contact.disabledHint": "Complete all three fields to enable sending.",
+        "contact.orEmailDirect": "Prefer your own mail app? Write to",
 
         // Footer
         "footer.copyright": "All rights reserved.",
@@ -137,6 +141,18 @@ export const translations = {
         "projects.viewLiveDemo": "VIEW_LIVE_DEMO",
         "projects.sourceCode": "SOURCE_CODE",
         "projects.noAssets": "// NO_PUBLIC_ASSETS",
+
+        // Projects page (/projects)
+        "projectsPage.eyebrow": "$ ls ./projects — every build, not just the highlights",
+        "projectsPage.title": "Everything I've shipped",
+        "projectsPage.subtitle": "Client work, university systems, and side builds — mobile apps, web platforms, and the quiet tooling behind them. Newest first.",
+        "projectsPage.countLabel": "PROJECTS",
+        "projectsPage.featured": "FEATURED",
+        "projectsPage.noCover": "No cover image yet",
+        "projects.previewDesign": "PREVIEW DESIGN",
+        "projects.openInFigma": "OPEN IN FIGMA",
+        "projects.closePreview": "Close preview",
+        "projects.designPreview": "DESIGN PREVIEW",
 
         // Blog
         "blog.readMore": "READ_MORE",
@@ -272,6 +288,10 @@ export const translations = {
         "contact.headline": "Ada aplikasi atau laman web nak dibina? Jom kita hantar ia keluar.",
         "contact.body": "Ceritakan apa yang anda nak bina dan timeline kasar anda. Sama ada aplikasi telefon, landing page, atau sistem penuh, saya balas dalam 24 jam untuk atur satu panggilan — tiada obligasi, tiada paksaan.",
         "contact.emailMe": "EMEL SAYA",
+        "contact.formIntro": "Atau hantar terus dari sini — ketiga-tiga ruangan wajib diisi.",
+        "contact.required": "wajib",
+        "contact.disabledHint": "Lengkapkan ketiga-tiga ruangan untuk membolehkan penghantaran.",
+        "contact.orEmailDirect": "Lebih suka guna app emel sendiri? Tulis ke",
 
         // Footer
         "footer.copyright": "Hak cipta terpelihara.",
@@ -296,6 +316,18 @@ export const translations = {
         "projects.viewLiveDemo": "LIHAT_DEMO_LANGSUNG",
         "projects.sourceCode": "KOD_SUMBER",
         "projects.noAssets": "// TIADA_ASET_AWAM",
+
+        // Halaman projek (/projects)
+        "projectsPage.eyebrow": "$ ls ./projek — semua binaan, bukan sekadar pilihan",
+        "projectsPage.title": "Semua yang saya hantar",
+        "projectsPage.subtitle": "Kerja klien, sistem universiti, dan binaan sampingan — aplikasi mudah alih, platform web, dan peralatan senyap di sebaliknya. Terbaharu dahulu.",
+        "projectsPage.countLabel": "PROJEK",
+        "projectsPage.featured": "PILIHAN",
+        "projectsPage.noCover": "Tiada imej kulit lagi",
+        "projects.previewDesign": "PRATONTON REKA BENTUK",
+        "projects.openInFigma": "BUKA DALAM FIGMA",
+        "projects.closePreview": "Tutup pratonton",
+        "projects.designPreview": "PRATONTON REKA BENTUK",
 
         // Blog
         "blog.readMore": "BACA_LAGI",

@@ -7,7 +7,7 @@ import { techIcon } from "~/lib/constants";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation, type Language } from "~/lib/translations";
 
-function TechChip({ tech, compact = false }: { tech: string; compact?: boolean }) {
+export function TechChip({ tech, compact = false }: { tech: string; compact?: boolean }) {
     const icon = techIcon(tech);
     return (
         <span
@@ -21,16 +21,25 @@ function TechChip({ tech, compact = false }: { tech: string; compact?: boolean }
 }
 
 /** Striped placeholder shown when a project has no cover image yet. */
-function Placeholder({ className }: { className?: string }) {
+export function Placeholder({
+    className,
+    children,
+}: {
+    className?: string;
+    /** Optional caption (e.g. "No cover image yet"). Purely decorative without it. */
+    children?: React.ReactNode;
+}) {
     return (
         <div
-            aria-hidden="true"
+            aria-hidden={children ? undefined : "true"}
             className={`flex items-center justify-center bg-[repeating-linear-gradient(45deg,#e4e0d6,#e4e0d6_9px,#ded9cd_9px,#ded9cd_18px)] ${className ?? ""}`}
-        />
+        >
+            {children}
+        </div>
     );
 }
 
-function ProjectMeta({ project, idx, language }: { project: Project; idx: number; language: Language }) {
+export function ProjectMeta({ project, idx, language }: { project: Project; idx: number; language: Language }) {
     const category = project.services[0]?.toUpperCase();
     return (
         <div className="flex flex-wrap items-center gap-2.5">
