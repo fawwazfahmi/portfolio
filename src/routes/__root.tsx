@@ -42,10 +42,10 @@ export const Route = createRootRoute({
         // third-party font CDN. Preload the two faces used above the fold.
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/space-grotesk-var-latin.woff2', crossOrigin: 'anonymous' },
         { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/ibm-plex-mono-400-latin.woff2', crossOrigin: 'anonymous' },
-        // hreflang for bilingual support
-        { rel: 'alternate', hrefLang: 'en', href: SITE_URL },
-        { rel: 'alternate', hrefLang: 'ms', href: SITE_URL },
-        { rel: 'alternate', hrefLang: 'x-default', href: SITE_URL },
+        // No hreflang: it only means anything when each language has its own URL.
+        // All three entries pointed at the same address, which Google treats as
+        // invalid, and the language toggle has since been removed anyway. If a
+        // Malay URL ever ships (e.g. /ms), reinstate these pointing at real paths.
       ],
     };
   },
