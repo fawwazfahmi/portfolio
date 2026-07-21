@@ -57,7 +57,7 @@ function Uses() {
 
     return (
         <div className="min-h-screen bg-background text-foreground">
-            <main className="px-6 lg:px-[20vw] py-16">
+            <div className="px-6 lg:px-[20vw] py-16">
                 <SectionHeader
                     title={t("section.uses")}
                     ascii={`╔══════════╗\n║ SYSTEM.v5║\n╚══════════╝`}
@@ -91,7 +91,7 @@ function Uses() {
                         );
                     })}
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

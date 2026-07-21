@@ -31,7 +31,7 @@ function Blog() {
 
     return (
         <div className="min-h-screen bg-background">
-            <main className="px-6 lg:px-[20vw] py-16">
+            <div className="px-6 lg:px-[20vw] py-16">
                 <SectionHeader
                     title={t("section.blog")}
                     subtitle={t("section.blog.subtitle")}
@@ -80,7 +80,7 @@ function Blog() {
                         );
                     })}
                 </div>
-            </main>
+            </div>
         </div>
     );
 }

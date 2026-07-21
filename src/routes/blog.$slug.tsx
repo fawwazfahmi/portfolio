@@ -138,7 +138,7 @@ function BlogPost() {
 
     return (
         <div className="min-h-screen bg-background">
-            <main className="px-6 lg:px-[20vw] py-16">
+            <div className="px-6 lg:px-[20vw] py-16">
                 {/* Back Link */}
                 <FadeIn>
                     <Link
@@ -210,7 +210,7 @@ function BlogPost() {
                         </Link>
                     </div>
                 </FadeIn>
-            </main>
+            </div>
         </div>
     );
 }

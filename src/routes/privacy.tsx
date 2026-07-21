@@ -27,7 +27,7 @@ function Privacy() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="px-6 lg:px-[20vw] py-16">
+      <div className="px-6 lg:px-[20vw] py-16">
         {/* Back Link */}
         <FadeIn>
           <Link
@@ -238,7 +238,7 @@ function Privacy() {
             </div>
           </AsciiFrame>
         </FadeIn>
-      </main>
+      </div>
     </div>
   );
 }

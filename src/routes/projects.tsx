@@ -134,7 +134,7 @@ function Projects() {
         <div className="min-h-screen bg-paper">
             {figmaTarget && <FigmaDialog target={figmaTarget} onClose={closeFigma} />}
 
-            <main>
+            <div>
                 {/* Page header */}
                 <section className="mx-auto max-w-[1120px] px-[22px] pt-[52px] pb-10 nav:px-10 nav:pt-[78px] nav:pb-12">
                     <FadeIn onMount index={0}>
@@ -289,7 +289,7 @@ function Projects() {
                         </div>
                     </div>
                 </section>
-            </main>
+            </div>
         </div>
     );
 }

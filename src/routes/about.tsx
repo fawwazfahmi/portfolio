@@ -41,7 +41,7 @@ function About() {
 
     return (
         <div className="min-h-screen bg-background">
-            <main className="px-6 lg:px-[20vw] py-16">
+            <div className="px-6 lg:px-[20vw] py-16">
                 {/* Profile + System Overview - same row */}
                 <div className="flex flex-col lg:flex-row gap-8 mb-16">
                     {/* Left - Profile */}
@@ -81,7 +81,7 @@ function About() {
                                 </div>
 
                                 <a
-                                    href="/wazfahmi-resume.pdf"
+                                    href="/wazfahmi-resume.pdf?v=2026-07"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group/btn inline-flex items-center px-4 py-2 font-press-start text-[8px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white transition-all uppercase tracking-widest hover-glitch"
@@ -204,7 +204,7 @@ function About() {
                         })}
                     </div>
                 </section>
-            </main>
+            </div>
         </div>
     );
 }
