@@ -1,8 +1,48 @@
-import { MapPin, Languages, Clock } from "lucide-react";
 import SectionHeader from "./SectionHeader";
 import FadeIn from "./FadeIn";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
+
+/**
+ * Solid glyphs, matching the prototype's `fa-solid` marks. lucide is
+ * stroke-based, so its icons read as outlines here. These are Heroicons v2
+ * solid paths (MIT), inlined to avoid another icon dependency. The inner
+ * shapes are evenodd holes, so they stay correct on any background.
+ */
+type IconProps = { className?: string };
+
+const SolidIcon = ({ className, d }: IconProps & { d: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+        className={className}
+    >
+        <path fillRule="evenodd" clipRule="evenodd" d={d} />
+    </svg>
+);
+
+const MapPinSolid = (p: IconProps) => (
+    <SolidIcon
+        {...p}
+        d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+    />
+);
+
+const LanguageSolid = (p: IconProps) => (
+    <SolidIcon
+        {...p}
+        d="M9 2.25a.75.75 0 0 1 .75.75v1.506a49.384 49.384 0 0 1 5.343.371.75.75 0 1 1-.186 1.489c-.66-.083-1.323-.151-1.99-.206a18.67 18.67 0 0 1-2.97 6.323c.318.384.65.756.995 1.114a.75.75 0 1 1-1.08 1.04c-.318-.33-.626-.67-.922-1.021a18.677 18.677 0 0 1-3.827 3.126.75.75 0 1 1-.771-1.287A17.182 17.182 0 0 0 8.09 12.63a18.472 18.472 0 0 1-1.634-2.828.75.75 0 1 1 1.36-.63A16.97 16.97 0 0 0 9 11.454a16.973 16.973 0 0 0 2.34-5.245 49.16 49.16 0 0 0-5.594.161.75.75 0 0 1-.13-1.494 50.61 50.61 0 0 1 3.634-.232V3A.75.75 0 0 1 9 2.25ZM15.75 9a.75.75 0 0 1 .68.433l5.25 11.25a.75.75 0 1 1-1.36.634l-1.198-2.567h-6.744l-1.198 2.567a.75.75 0 0 1-1.36-.634l5.25-11.25A.75.75 0 0 1 15.75 9Zm-2.672 8.25h5.344l-2.672-5.726-2.672 5.726Z"
+    />
+);
+
+const ClockSolid = (p: IconProps) => (
+    <SolidIcon
+        {...p}
+        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+    />
+);
 
 /**
  * [01] About — portrait left, prose right, with a mono meta strip underneath.
@@ -14,9 +54,9 @@ export default function About({ index }: { index?: string }) {
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
     const meta = [
-        { Icon: MapPin, text: t("aboutHome.metaLocation") },
-        { Icon: Languages, text: t("aboutHome.metaLanguages") },
-        { Icon: Clock, text: t("aboutHome.metaReply") },
+        { Icon: MapPinSolid, text: t("aboutHome.metaLocation") },
+        { Icon: LanguageSolid, text: t("aboutHome.metaLanguages") },
+        { Icon: ClockSolid, text: t("aboutHome.metaReply") },
     ];
 
     // The prototype alternates paper / band down the page; About is a band
@@ -69,11 +109,7 @@ export default function About({ index }: { index?: string }) {
                         <ul className="mt-7 flex flex-wrap gap-x-8 gap-y-3">
                             {meta.map(({ Icon, text }) => (
                                 <li key={text} className="flex items-center gap-2.5 text-[13px] text-body">
-                                    <Icon
-                                        aria-hidden="true"
-                                        className="h-3.5 w-3.5 shrink-0 text-accent"
-                                        strokeWidth={2.2}
-                                    />
+                                    <Icon className="h-3.5 w-3.5 shrink-0 text-accent" />
                                     {text}
                                 </li>
                             ))}
