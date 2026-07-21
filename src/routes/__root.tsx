@@ -12,6 +12,7 @@ import { ThemeProvider } from '~/components/ThemeProvider'
 import { LanguageProvider } from '~/context/LanguageContext'
 import Navbar from '~/components/Navbar'
 import Footer from '~/components/Footer'
+import IntroOverlay from '~/components/IntroOverlay'
 import { Toaster } from 'sonner'
 import appCss from '~/styles/app.css?url'
 import { seo, SITE_URL } from '~/utils/seo'
@@ -104,6 +105,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               </main>
               <Footer />
             </div>
+            {/* Layered on top of the fully rendered page — never in place of
+                it — so SSR/no-JS visitors still get real content. */}
+            <IntroOverlay />
             <Toaster position="top-center" richColors />
             {import.meta.env.DEV && <TanStackRouterDevtools position="bottom-right" />}
           </LanguageProvider>

@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "~/lib/utils";
+import { useIntroReady } from "~/components/IntroOverlay";
 
 /**
  * The single shared reveal primitive for the site.
@@ -80,6 +81,10 @@ const FadeIn: React.FC<FadeInProps> = ({
     const [armed, setArmed] = useState(false);
     const [revealed, setRevealed] = useState(false);
     const domRef = useRef<HTMLDivElement>(null);
+    // The first-load overlay owns the entrance: hold every reveal (mount *and*
+    // scroll) until it has faded, so nothing animates in behind the sheet and
+    // is already finished by the time the page is visible.
+    const introReady = useIntroReady();
 
     const revealDelay = index === undefined ? delay : stagger(index);
 
@@ -91,7 +96,7 @@ const FadeIn: React.FC<FadeInProps> = ({
     }, []);
 
     useEffect(() => {
-        if (!armed || revealed) return;
+        if (!armed || revealed || !introReady) return;
 
         if (onMount) {
             // Above the fold: reveal on the next frame so the transition runs.
@@ -119,7 +124,7 @@ const FadeIn: React.FC<FadeInProps> = ({
         observer.observe(node);
         // StrictMode double-mounts in dev — disconnect is idempotent.
         return () => observer.disconnect();
-    }, [armed, revealed, onMount, triggerOnce, threshold]);
+    }, [armed, revealed, introReady, onMount, triggerOnce, threshold]);
 
     const hidden = armed && !revealed;
 
