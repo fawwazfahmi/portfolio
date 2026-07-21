@@ -32,11 +32,17 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: 'stylesheet', href: appCss },
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=2' },
-        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=2' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2' },
+        // Light/dark pair: browsers pick by the viewer's theme. The dark variant
+        // must come first — Chrome takes the last matching <link>, so the
+        // unconditional light one has to be the fallback.
+        {
+          rel: 'icon', type: 'image/svg+xml', href: '/favicon-dark.svg?v=3',
+          media: '(prefers-color-scheme: dark)',
+        },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=3' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=3' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=3' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=3' },
         { rel: 'manifest', href: '/site.webmanifest' },
         // Fonts are self-hosted from /public/fonts (declared in app.css) — no
         // third-party font CDN. Preload the two faces used above the fold.
