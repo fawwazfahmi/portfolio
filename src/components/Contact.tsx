@@ -165,7 +165,7 @@ export default function Contact({ index }: { index?: string }) {
                                 {t("contact.emailMe")}
                             </a>
                             <a
-                                href="/Resume Fawwaz Fahmi - latest August 2023.pdf"
+                                href="/wazfahmi-resume.pdf"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 rounded-[7px] border border-[#3a3934] px-[26px] py-[15px] font-mono text-[13px] tracking-[0.06em] text-paper no-underline transition-colors hover:bg-[#26251f]"

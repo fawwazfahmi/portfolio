@@ -32,7 +32,7 @@ export const seo = ({
     { property: 'og:description', content: description },
     { property: 'og:url', content: fullUrl },
     { property: 'og:site_name', content: 'Fawwaz Fahmi' },
-    { property: 'og:locale', content: 'en_US' },
+    { property: 'og:locale', content: 'en_MY' },
     // Twitter Card (basic, no creator/site)
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },

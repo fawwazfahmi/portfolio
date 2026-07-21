@@ -81,7 +81,7 @@ function About() {
                                 </div>
 
                                 <a
-                                    href="/Resume Fawwaz Fahmi - latest August 2023.pdf"
+                                    href="/wazfahmi-resume.pdf"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="group/btn inline-flex items-center px-4 py-2 font-press-start text-[8px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white transition-all uppercase tracking-widest hover-glitch"
