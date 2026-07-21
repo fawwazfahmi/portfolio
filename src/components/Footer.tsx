@@ -1,16 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
-import { LanguageToggle } from "./ToggleButtons";
 import { email as contactEmail } from "~/lib/constants";
 import { ChevronRight, Linkedin, Mail } from "lucide-react";
 import { SiGithub, SiInstagram } from "@icons-pack/react-simple-icons";
 
+/**
+ * Prototype sitemap — same-page anchors — plus a real /projects route link so
+ * that page stays discoverable now that it is out of the header.
+ */
 const footerLinks = [
-    { labelKey: "nav.about", to: "/about" },
-    { labelKey: "nav.projects", to: "/projects" },
-    { labelKey: "nav.blog", to: "/blog" },
-    { labelKey: "nav.uses", to: "/uses" },
+    { labelKey: "nav.about", hash: "about" },
+    { labelKey: "nav.work", hash: "work" },
+    { labelKey: "nav.stack", hash: "stack" },
+    { labelKey: "nav.faq", hash: "faq" },
 ] as const;
 
 const socials = [
@@ -64,13 +67,25 @@ export default function Footer() {
                             {t("footer.sitemap")}
                         </h2>
                         <ul className="mt-4 flex flex-col gap-[11px] font-mono text-[13px]">
-                            {footerLinks.map(({ labelKey, to }) => (
-                                <li key={to}>
-                                    <Link to={to} className="text-muted no-underline transition-colors hover:text-ink">
+                            {footerLinks.map(({ labelKey, hash }) => (
+                                <li key={hash}>
+                                    <Link
+                                        to="/"
+                                        hash={hash}
+                                        className="text-muted no-underline transition-colors hover:text-ink"
+                                    >
                                         {t(labelKey).toLowerCase()}
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <Link
+                                    to="/projects"
+                                    className="text-muted no-underline transition-colors hover:text-ink"
+                                >
+                                    {t("nav.projects").toLowerCase()}
+                                </Link>
+                            </li>
                         </ul>
                     </nav>
 
@@ -113,7 +128,6 @@ export default function Footer() {
                     <Link to="/privacy" className="font-mono text-xs text-muted-2 no-underline hover:text-ink">
                         {t("footer.privacy")}
                     </Link>
-                    <LanguageToggle variant="text" className="text-xs" />
                     <span className="font-mono text-[11px] tracking-[0.06em] text-muted-3 nav:ml-auto">
                         {t("footer.builtIn")}
                     </span>

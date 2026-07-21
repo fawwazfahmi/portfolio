@@ -85,7 +85,7 @@ function Projects() {
                         const localized = getLocalizedProject(project, language);
 
                         return (
-                            <FadeIn key={project.title} delay={idx * 100}>
+                            <FadeIn key={project.title} index={idx}>
                                 <AsciiFrame
                                     tint={idx}
                                     title={`PRJ.${String(idx + 1).padStart(2, "0")}`}

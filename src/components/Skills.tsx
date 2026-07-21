@@ -22,7 +22,7 @@ export default function Skills({ index }: { index?: string }) {
                 {skillCategories.map((cat, catIndex) => {
                     const localized = getLocalizedSkillCategory(cat, language);
                     return (
-                        <FadeIn key={localized.category} delay={catIndex * 100} className="h-full">
+                        <FadeIn key={localized.category} index={catIndex} className="h-full">
                             <div className="h-full rounded-xl border border-line bg-card px-6 py-[26px]">
                                 <h3 className="font-mono text-[11px] tracking-[0.12em] text-accent">
                                     {`> ${localized.category.toUpperCase()}`}

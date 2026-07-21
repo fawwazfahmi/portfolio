@@ -18,13 +18,14 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const [language, setLanguageState] = useState<Language>("en");
     const [mounted, setMounted] = useState(false);
 
-    // Load from localStorage on mount
+    // The language toggle is currently not surfaced anywhere in the UI, so
+    // English is the effective default and we do NOT restore a stored choice —
+    // otherwise a visitor who once picked MY would be stuck with no way back.
+    // Re-enable the block below when the toggle returns to the header.
     useEffect(() => {
         setMounted(true);
-        const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
-        if (stored && (stored === "en" || stored === "my")) {
-            setLanguageState(stored);
-        }
+        // const stored = localStorage.getItem(STORAGE_KEY) as Language | null;
+        // if (stored === "en" || stored === "my") setLanguageState(stored);
     }, []);
 
     const setLanguage = useCallback((lang: Language) => {

@@ -4,21 +4,28 @@ import { ChevronRight, Terminal } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
-import { LanguageToggle } from "./ToggleButtons";
 import MobileMenu from "./MobileMenu";
 
+/**
+ * Same-page anchors, matching the prototype's `/about /services /work /stack`.
+ * `/blog` and `/uses` still exist as routes; they are simply not linked here.
+ */
 export const navLinks = [
-    { to: "/about", labelKey: "nav.about" },
-    { to: "/projects", labelKey: "nav.projects" },
-    { to: "/blog", labelKey: "nav.blog" },
-    { to: "/uses", labelKey: "nav.uses" },
+    { hash: "about", labelKey: "nav.about" },
+    { hash: "services", labelKey: "nav.services" },
+    { hash: "work", labelKey: "nav.work" },
+    { hash: "stack", labelKey: "nav.stack" },
 ] as const;
 
 /** Bumped whenever the site design ships a new major revision. */
 const SITE_VERSION = "v67.0";
 
+/** Scroll distance after which the header tightens up. */
+const COMPACT_AT = 40;
+
 export default function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isCompact, setIsCompact] = useState(false);
     const location = useLocation();
     const { language } = useLanguage();
 
@@ -29,9 +36,30 @@ export default function Navbar() {
         setIsMobileMenuOpen(false);
     }, [location.pathname]);
 
+    // One passive scroll listener for the whole header — never one per element.
+    useEffect(() => {
+        const onScroll = () => setIsCompact(window.scrollY > COMPACT_AT);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     return (
-        <header className="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-[8px]">
-            <div className="relative mx-auto flex max-w-[1120px] items-center gap-4 px-[22px] py-[13px] nav:px-10">
+        <header
+            data-compact={isCompact ? "true" : undefined}
+            className={cn(
+                "sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-[8px]",
+                "transition-shadow duration-300 ease-out motion-reduce:transition-none",
+                isCompact ? "shadow-[0_10px_30px_-22px_rgba(28,27,23,0.55)]" : "shadow-none",
+            )}
+        >
+            <div
+                className={cn(
+                    "relative mx-auto flex max-w-[1120px] items-center gap-4 px-[22px] nav:px-10",
+                    "transition-[padding] duration-300 ease-out motion-reduce:transition-none",
+                    isCompact ? "py-[7px]" : "py-[13px]",
+                )}
+            >
                 {/* Wordmark */}
                 <Link to="/" className="inline-flex items-center gap-2.5 no-underline">
                     <span
@@ -64,25 +92,17 @@ export default function Navbar() {
                     aria-label="Primary"
                     className="ml-auto hidden items-center gap-[26px] font-mono text-[13px] tracking-[0.02em] nav:flex"
                 >
-                    {navLinks.map(({ to, labelKey }) => {
-                        const isActive = location.pathname === to;
-                        return (
-                            <Link
-                                key={to}
-                                to={to}
-                                className={cn(
-                                    "group/nav no-underline transition-colors hover:text-ink",
-                                    isActive ? "text-ink" : "text-muted",
-                                )}
-                                aria-current={isActive ? "page" : undefined}
-                            >
-                                <span className="text-accent transition-colors group-hover/nav:text-ink">/</span>
-                                {t(labelKey).toLowerCase()}
-                            </Link>
-                        );
-                    })}
-
-                    <LanguageToggle variant="text" />
+                    {navLinks.map(({ hash, labelKey }) => (
+                        <Link
+                            key={hash}
+                            to="/"
+                            hash={hash}
+                            className="group/nav text-muted no-underline transition-colors hover:text-ink"
+                        >
+                            <span className="text-accent transition-colors group-hover/nav:text-ink">/</span>
+                            {t(labelKey).toLowerCase()}
+                        </Link>
+                    ))}
 
                     <Link
                         to="/"

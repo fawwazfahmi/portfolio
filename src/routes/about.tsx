@@ -145,7 +145,7 @@ function About() {
                             const active = isActive(localized.period);
 
                             return (
-                                <FadeIn key={exp.id} delay={idx * 100}>
+                                <FadeIn key={exp.id} index={idx}>
                                     <AsciiFrame
                                         title={`EXP.${String(idx + 1).padStart(2, "0")}`}
                                         className="bg-background group/exp hover:border-pink-500/30 active:border-pink-500/30 transition-colors"

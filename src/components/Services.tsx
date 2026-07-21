@@ -24,7 +24,7 @@ export default function Services({ index }: { index?: string }) {
                     const localized = getLocalizedService(service, language);
                     const Icon = service.icon;
                     return (
-                        <FadeIn key={service.id} delay={idx * 80} className="bg-card">
+                        <FadeIn key={service.id} index={idx} className="bg-card">
                             <div className="h-full px-7 py-[30px]">
                                 <div className="flex items-center gap-3">
                                     <Icon className="h-4 w-4 text-accent" aria-hidden="true" />

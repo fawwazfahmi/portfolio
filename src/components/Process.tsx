@@ -21,7 +21,7 @@ export default function Process({ index }: { index?: string }) {
                 {processSteps.map((step, idx) => {
                     const localized = getLocalizedProcessStep(step, language);
                     return (
-                        <FadeIn key={step.id} delay={idx * 80} className="bg-card">
+                        <FadeIn key={step.id} index={idx} className="bg-card">
                             <div className="h-full px-[22px] py-[26px]">
                                 <div className="font-mono text-[11px] tracking-[0.12em] text-accent">
                                     {`PHASE.${localized.id}`}

@@ -27,7 +27,7 @@ export default function Testimonials({ index }: { index?: string }) {
                     {testimonials.map((testimonial, idx) => {
                         const localized = getLocalizedTestimonial(testimonial, language);
                         return (
-                            <FadeIn key={localized.name} delay={idx * 100} className="h-full">
+                            <FadeIn key={localized.name} index={idx} className="h-full">
                                 <figure className="flex h-full flex-col rounded-xl border border-line bg-card px-[26px] py-7">
                                     <Quote className="h-[18px] w-[18px] text-[#c3bdae]" aria-hidden="true" />
 

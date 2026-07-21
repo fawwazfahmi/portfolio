@@ -200,7 +200,7 @@ export default function Hero() {
 
             <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-14 nav:grid-cols-[1.05fr_0.95fr]">
                 <div className="min-w-0">
-                    <FadeIn>
+                    <FadeIn onMount index={0}>
                         <div className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-[#e8e4da] px-[13px] py-1.5">
                             <span
                                 aria-hidden="true"
@@ -212,11 +212,13 @@ export default function Hero() {
                         </div>
                     </FadeIn>
 
-                    <FadeIn delay={80}>
+                    <FadeIn onMount index={1}>
                         <p className="mt-[30px] font-mono text-xs tracking-[0.14em] text-accent">
                             {t("hero.eyebrow")}
                         </p>
+                    </FadeIn>
 
+                    <FadeIn onMount index={2}>
                         <h1
                             className="mt-3.5 max-w-[900px] font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.025em] text-ink nav:text-[84px]"
                             style={{ textWrap: "balance" } as React.CSSProperties}
@@ -226,13 +228,15 @@ export default function Hero() {
                                 {t("hero.headlineAccent")}
                             </span>
                         </h1>
+                    </FadeIn>
 
+                    <FadeIn onMount index={3}>
                         <p className="mt-[30px] max-w-[600px] font-mono text-base leading-[1.75] text-body-soft">
                             {t("hero.intro")}
                         </p>
                     </FadeIn>
 
-                    <FadeIn delay={160}>
+                    <FadeIn onMount index={4}>
                         <div className="mt-[38px] flex flex-wrap gap-3.5">
                             <Link
                                 to="/projects"
@@ -253,13 +257,13 @@ export default function Hero() {
                     </FadeIn>
                 </div>
 
-                <FadeIn delay={240} className="min-w-0">
+                <FadeIn onMount index={5} className="min-w-0">
                     <TerminalCard />
                 </FadeIn>
             </div>
 
             <div className="relative mx-auto max-w-[1120px]">
-                <FadeIn>
+                <FadeIn onMount index={6}>
                     <dl className="mt-16 flex flex-wrap gap-14 border-t border-line pt-8">
                         {stats.map((stat) => (
                             <div key={stat.label}>

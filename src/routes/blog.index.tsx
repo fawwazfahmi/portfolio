@@ -42,7 +42,7 @@ function Blog() {
                     {blogPosts.map((post, idx) => {
                         const localized = getLocalizedBlogPost(post, language);
                         return (
-                            <FadeIn key={post.id} delay={idx * 100}>
+                            <FadeIn key={post.id} index={idx}>
                                 <Link to="/blog/$slug" params={{ slug: post.slug }} className="group block h-full">
                                     <AsciiFrame title={`POST.${post.id}`} tint={idx} className="h-full bg-background flex flex-col group-hover:border-pink-500/50 group-active:border-pink-500/50 transition-colors">
                                         {post.image && (

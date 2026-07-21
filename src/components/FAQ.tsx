@@ -19,7 +19,7 @@ export default function FAQ({ index }: { index?: string }) {
                         const localized = getLocalizedFAQ(item, language);
                         const isLast = idx === faqData.length - 1;
                         return (
-                            <FadeIn key={localized.question} delay={idx * 80}>
+                            <FadeIn key={localized.question} index={idx}>
                                 <div className={`border-t border-line py-[26px] ${isLast ? "border-b" : ""}`}>
                                     <h3 className="font-display text-lg font-semibold text-ink">
                                         {`> ${localized.question}`}

@@ -76,7 +76,7 @@ function Uses() {
                     {usesData.map((category, idx) => {
                         const localized = getLocalizedUsesCategory(category, language);
                         return (
-                            <FadeIn key={localized.title} delay={idx * 150} direction="left">
+                            <FadeIn key={localized.title} index={idx} direction="left">
                                 <AsciiFrame title={localized.title} tint={idx} className="bg-background">
                                     <ul className="p-8 space-y-4 font-mono">
                                         {localized.items.map((item, i) => (

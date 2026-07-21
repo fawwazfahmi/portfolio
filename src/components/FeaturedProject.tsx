@@ -134,7 +134,7 @@ export default function FeaturedProject({ index }: { index?: string }) {
                     {rest.map((project, i) => {
                         const localized = getLocalizedProject(project, language);
                         return (
-                            <FadeIn key={project.title} delay={(i + 1) * 100}>
+                            <FadeIn key={project.title} index={i + 1}>
                                 <Link
                                     to="/projects"
                                     className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card no-underline transition-transform duration-[180ms] ease-out hover:-translate-y-[3px]"

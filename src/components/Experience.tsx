@@ -23,7 +23,7 @@ export default function Experience({ index }: { index?: string }) {
                         const isLast = idx === experiences.length - 1;
 
                         return (
-                            <FadeIn key={exp.id} delay={idx * 80}>
+                            <FadeIn key={exp.id} index={idx}>
                                 <div
                                     className={`grid grid-cols-1 gap-8 border-t border-line py-7 transition-colors duration-150 hover:bg-[#e4e0d6] nav:grid-cols-[200px_1fr] ${isLast ? "border-b" : ""
                                         }`}

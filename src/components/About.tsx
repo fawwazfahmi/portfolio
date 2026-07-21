@@ -18,8 +18,11 @@ export default function About({ index }: { index?: string }) {
         t("aboutHome.metaReply"),
     ];
 
+    // The prototype alternates paper / band down the page; About is a band
+    // section (#e9e5db), same as Work, Testimonials and History.
     return (
-        <section id="about" className="mx-auto max-w-[1120px] px-[22px] py-12 nav:px-10 nav:py-[72px]">
+        <section id="about" className="border-y border-line-soft bg-band">
+            <div className="mx-auto max-w-[1120px] px-[22px] py-12 nav:px-10 nav:py-[72px]">
             <SectionHeader title={t("aboutHome.title")} index={index} />
 
             <div className="mt-[38px] grid grid-cols-1 items-start gap-10 nav:grid-cols-[300px_1fr] nav:gap-14">
@@ -47,7 +50,7 @@ export default function About({ index }: { index?: string }) {
                 </FadeIn>
 
                 <div className="min-w-0">
-                    <FadeIn delay={80}>
+                    <FadeIn index={1}>
                         <div className="space-y-5 font-mono text-base leading-[1.75] text-body-soft">
                             <p>{t("aboutHome.p1")}</p>
                             <p>{t("aboutHome.p2")}</p>
@@ -55,7 +58,7 @@ export default function About({ index }: { index?: string }) {
                         </div>
                     </FadeIn>
 
-                    <FadeIn delay={160}>
+                    <FadeIn index={2}>
                         <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
                             {meta.map((item) => (
                                 <li
@@ -71,6 +74,7 @@ export default function About({ index }: { index?: string }) {
                         </ul>
                     </FadeIn>
                 </div>
+            </div>
             </div>
         </section>
     );
