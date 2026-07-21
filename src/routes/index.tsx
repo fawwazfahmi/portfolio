@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import Hero from '~/components/Hero'
+import About from '~/components/About'
 import Services from '~/components/Services'
 import Skills from '~/components/Skills'
 import FeaturedProject from '~/components/FeaturedProject'
@@ -30,14 +31,15 @@ function Home() {
   return (
     <div className="flex flex-col w-full">
       <Hero />
-      <Services index="01" />
-      <FeaturedProject index="02" />
-      <Process index="03" />
-      <Testimonials index="04" />
-      <Skills index="05" />
-      <Experience index="06" />
-      <FAQ index="07" />
-      <Contact index="08" />
+      <About index="01" />
+      <Services index="02" />
+      <FeaturedProject index="03" />
+      <Process index="04" />
+      <Testimonials index="05" />
+      <Skills index="06" />
+      <Experience index="07" />
+      <FAQ index="08" />
+      <Contact />
     </div>
   )
 }

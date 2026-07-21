@@ -1,0 +1,77 @@
+import SectionHeader from "./SectionHeader";
+import FadeIn from "./FadeIn";
+import { useLanguage } from "~/context/LanguageContext";
+import { getTranslation } from "~/lib/translations";
+
+/**
+ * [01] About — portrait left, prose right, with a mono meta strip underneath.
+ * The design puts this first on the home page; the standalone /about route
+ * still exists for the longer version.
+ */
+export default function About({ index }: { index?: string }) {
+    const { language } = useLanguage();
+    const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
+
+    const meta = [
+        t("aboutHome.metaLocation"),
+        t("aboutHome.metaLanguages"),
+        t("aboutHome.metaReply"),
+    ];
+
+    return (
+        <section id="about" className="mx-auto max-w-[1120px] px-[22px] py-12 nav:px-10 nav:py-[72px]">
+            <SectionHeader title={t("aboutHome.title")} index={index} />
+
+            <div className="mt-[38px] grid grid-cols-1 items-start gap-10 nav:grid-cols-[300px_1fr] nav:gap-14">
+                <FadeIn>
+                    <div className="relative">
+                        {/* concentric rings, per the design's decorative motif */}
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -left-6 -top-6 h-28 w-28 rounded-full border border-line-warm/60"
+                        />
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -left-2 -top-2 h-16 w-16 rounded-full border border-line-warm/40"
+                        />
+                        <img
+                            src="/me2.webp"
+                            alt={t("aboutHome.portraitAlt")}
+                            width={300}
+                            height={360}
+                            loading="lazy"
+                            decoding="async"
+                            className="relative h-auto w-full rounded-xl border border-line-strong object-cover"
+                        />
+                    </div>
+                </FadeIn>
+
+                <div className="min-w-0">
+                    <FadeIn delay={80}>
+                        <div className="space-y-5 font-mono text-base leading-[1.75] text-body-soft">
+                            <p>{t("aboutHome.p1")}</p>
+                            <p>{t("aboutHome.p2")}</p>
+                            <p>{t("aboutHome.p3")}</p>
+                        </div>
+                    </FadeIn>
+
+                    <FadeIn delay={160}>
+                        <ul className="mt-9 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6">
+                            {meta.map((item) => (
+                                <li
+                                    key={item}
+                                    className="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-muted-2"
+                                >
+                                    <span aria-hidden="true" className="text-accent">
+                                        //
+                                    </span>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </FadeIn>
+                </div>
+            </div>
+        </section>
+    );
+}

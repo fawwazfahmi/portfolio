@@ -13,6 +13,16 @@ export const translations = {
         "nav.startProject": "start a project",
         "nav.toggleMenu": "Toggle navigation menu",
 
+        // About Section (home)
+        "aboutHome.title": "About",
+        "aboutHome.p1": "I build software the way I wish more people did: start with the real problem, ship the simplest thing that solves it, then make it sharper with actual users in the loop.",
+        "aboutHome.p2": "I'm wazfahmi, a freelance developer in Kuala Lumpur. I work solo, so you talk straight to the person writing your code \u2014 no account managers, no telephone game. I've shipped scheduling systems, learning platforms, job-matching apps, and billing tools for teams across education, healthcare, and services.",
+        "aboutHome.p3": "No bloated scopes, no going dark for months, no jargon to hide behind. Just working software you own, delivered on a timeline you can actually plan around.",
+        "aboutHome.metaLocation": "Kuala Lumpur, Malaysia",
+        "aboutHome.metaLanguages": "English \u00b7 Bahasa Melayu",
+        "aboutHome.metaReply": "Replies within 24 hours",
+        "aboutHome.portraitAlt": "Portrait of wazfahmi",
+
         // Hero Section
         "hero.available": "AVAILABLE FOR NEW PROJECTS",
         "hero.tagline1": "Ideas ship.",
@@ -157,6 +167,16 @@ export const translations = {
         "nav.scrollTop": "Ke Atas",
         "nav.startProject": "mula satu projek",
         "nav.toggleMenu": "Buka menu navigasi",
+
+        // About Section (home)
+        "aboutHome.title": "Tentang",
+        "aboutHome.p1": "Saya bina perisian cara yang saya harap lebih ramai buat: mula dengan masalah sebenar, hantar benda paling ringkas yang menyelesaikannya, kemudian tajamkan bersama pengguna sebenar.",
+        "aboutHome.p2": "Saya wazfahmi, pembangun freelance di Kuala Lumpur. Saya kerja sendiri, jadi anda bercakap terus dengan orang yang menulis kod anda \u2014 tiada account manager, tiada berita berantai. Saya pernah hantar sistem penjadualan, platform pembelajaran, aplikasi padanan kerja, dan alat bil untuk pasukan dalam pendidikan, kesihatan, dan perkhidmatan.",
+        "aboutHome.p3": "Tiada skop membengkak, tiada hilang berbulan-bulan, tiada jargon untuk berselindung. Cuma perisian berfungsi yang anda miliki, dihantar dalam tempoh yang anda boleh rancang.",
+        "aboutHome.metaLocation": "Kuala Lumpur, Malaysia",
+        "aboutHome.metaLanguages": "English \u00b7 Bahasa Melayu",
+        "aboutHome.metaReply": "Balas dalam 24 jam",
+        "aboutHome.portraitAlt": "Potret wazfahmi",
 
         // Hero Section
         "hero.available": "TERSEDIA UNTUK PROJEK BARU",
