@@ -22,7 +22,7 @@ export const Route = createRootRoute({
   head: () => {
     const { meta } = seo({
       title: 'Fawwaz Fahmi | Freelance Developer in Malaysia',
-      description: 'Freelance developer building mobile apps and websites for startups and small businesses. Based in Shah Alam, Selangor.',
+      description: 'Freelance developer building Flutter apps, websites, and custom systems businesses depend on. Based in Shah Alam.',
     });
     return {
       meta: [

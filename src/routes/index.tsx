@@ -15,8 +15,8 @@ export const Route = createFileRoute('/')({
   head: () => {
     const { meta } = seo({
       title: 'Fawwaz Fahmi | Freelance Developer in Malaysia',
-      description: 'Freelance developer building mobile apps and websites for startups and small businesses. 5+ years shipping real products. Based in Shah Alam, Selangor.',
-      keywords: 'freelance developer malaysia, mobile app developer, website developer, flutter developer, react developer, shah alam, selangor, klang valley',
+      description: 'Freelance developer building Flutter apps, websites, and custom systems businesses depend on. 5+ years shipping real products. Based in Shah Alam.',
+      keywords: 'freelance developer malaysia, flutter developer, mobile app developer, web developer, custom systems, shah alam, selangor, klang valley',
       url: '/',
     });
     return {
