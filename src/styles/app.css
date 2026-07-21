@@ -1,6 +1,94 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* ==========================================================================
+   Self-hosted fonts (no Google Fonts <link> — see public/fonts/)
+   Space Grotesk ships as a variable font (300–700); IBM Plex Mono and
+   JetBrains Mono ship as static instances.
+   ========================================================================== */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-600-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-700-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 /* Native smooth scrolling */
 html {
   scroll-behavior: smooth;
@@ -15,7 +103,7 @@ html {
 
 /* Focus indicators for accessibility */
 :focus-visible {
-  outline: 2px solid #ec4899;
+  outline: 2px solid #3f7d5a;
   outline-offset: 2px;
 }
 
@@ -24,15 +112,63 @@ html {
   outline: none;
 }
 
-/* Google Fonts */
 @theme {
-  --font-quicksand: 'Quicksand', sans-serif;
-  --font-press-start: 'Press Start 2P', system-ui;
-  --font-noto-sans: 'Noto Sans', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* --- Typography -------------------------------------------------------
+     Display/headings: Space Grotesk. Body/mono/labels: IBM Plex Mono.
+     Wordmark + terminal chrome: JetBrains Mono.
+     `--font-press-start`, `--font-quicksand` and `--font-noto-sans` are kept
+     as aliases so the pre-redesign routes that still use those utilities
+     (about / blog / uses / projects / privacy) render in the new type system
+     instead of falling back to an unloaded pixel font. */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-term: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-press-start: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-quicksand: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-noto-sans: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* --- Palette: "refined terminal on warm paper" ------------------------ */
+  --color-paper: #efece4;
+  /* page background */
+  --color-band: #e9e5db;
+  /* banded section background */
+  --color-card: #f3f0e9;
+  --color-panel: #e6e2d8;
+  --color-ink: #1c1b17;
+  --color-body: #3d3a33;
+  --color-body-soft: #5a564b;
+  --color-muted: #6d685c;
+  --color-muted-2: #8a8577;
+  --color-muted-3: #a39d8d;
+  --color-line: #d3cec1;
+  --color-line-strong: #cdc7b8;
+  --color-line-soft: #d9d3c5;
+  --color-line-warm: #cbbfa0;
+  --color-accent: #3f7d5a;
+  --color-accent-dark: #2f5f44;
+  --color-accent-light: #7fb595;
+  --color-terminal: #14150f;
+  --color-terminal-bar: #1c1d15;
+  --color-terminal-line: #2a2b20;
+  --color-term-prompt: #6fae86;
+  --color-term-cmd: #e8e4da;
+  --color-term-out: #9a9b86;
+
+  /* The legacy design used pink-500 as its accent and it is still referenced
+     across the non-home routes. Remapping the scale to the new green means
+     those pages pick up the redesign palette without a rewrite. */
+  --color-pink-50: #eef4f0;
+  --color-pink-400: #4f9370;
+  --color-pink-500: #3f7d5a;
+  --color-pink-600: #2f5f44;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Single responsive breakpoint used by the redesign (design spec: 860px).
+     Declared in rem so Tailwind sorts it against the built-in breakpoints —
+     a px value sorts ahead of all of them and would lose to `sm:`. */
+  --breakpoint-nav: 53.75rem;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -42,29 +178,26 @@ html {
 
 :root {
   --radius: 0.625rem;
-  --background: #fafafa;
-  /* zinc-50 */
-  --foreground: #18181b;
-  /* zinc-900 */
-  --border: #e4e4e7;
-  /* zinc-200 */
-  --selection: #18181b;
-  --selection-foreground: #fafafa;
+  --background: #efece4;
+  /* paper */
+  --foreground: #1c1b17;
+  /* ink */
+  --border: #d3cec1;
+  --selection: rgba(63, 125, 90, 0.22);
+  --selection-foreground: #1c1b17;
 
-  user-select: none;
-  -webkit-user-select: none;
   -webkit-user-drag: none;
 }
 
+/* The site is a single warm-paper theme. next-themes still mounts a `.dark`
+   class in some code paths, so it resolves to the same palette rather than
+   flipping the page to the retired zinc-900 look. */
 .dark {
-  --background: #18181b;
-  /* zinc-900 */
-  --foreground: #fafafa;
-  /* zinc-50 */
-  --border: #27272a;
-  /* zinc-800 */
-  --selection: #fafafa;
-  --selection-foreground: #18181b;
+  --background: #efece4;
+  --foreground: #1c1b17;
+  --border: #d3cec1;
+  --selection: rgba(63, 125, 90, 0.22);
+  --selection-foreground: #1c1b17;
 }
 
 @layer base {
@@ -81,7 +214,7 @@ html {
   }
 
   body {
-    @apply bg-[var(--background)] font-noto-sans text-[var(--foreground)] antialiased;
+    @apply bg-[var(--background)] font-mono text-[var(--foreground)] antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -91,7 +224,8 @@ html {
   h4,
   h5,
   h6 {
-    @apply font-press-start tracking-tight uppercase;
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
 
   /* Custom scrollbar */
@@ -211,6 +345,24 @@ html {
 
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+/* Blinking "online" status dot (nav + footer) and the terminal caret. */
+.blink-dot {
+  animation: blink 1.6s step-end infinite;
+}
+
+.blink-caret {
+  animation: blink 1.1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-blink,
+  .blink-dot,
+  .blink-caret {
+    animation: none;
+  }
 }
 
 @keyframes typewriter {

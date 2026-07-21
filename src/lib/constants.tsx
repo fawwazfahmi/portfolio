@@ -35,6 +35,35 @@ export const techStacks = {
   typescript: "/icons/TypeScript.svg",
 };
 
+/**
+ * Resolve a free-form stack label ("Node JS", "node.js", "Tailwind CSS") to a
+ * local brand SVG in /public/icons. Returns undefined when we have no icon for
+ * it, so chips can fall back to a text-only pill.
+ */
+export function techIcon(name: string): string | undefined {
+  const key = name.toLowerCase().replace(/[\s._-]/g, "");
+  const aliases: Record<string, keyof typeof techStacks> = {
+    nextjs: "next.js",
+    next: "next.js",
+    nodejs: "node.js",
+    node: "node.js",
+    tailwindcss: "tailwind css",
+    tailwind: "tailwind css",
+    reactnative: "react",
+    firebase: "firebase",
+    flutter: "flutter",
+    html: "html",
+    javascript: "javascript",
+    laravel: "laravel",
+    mysql: "mysql",
+    php: "php",
+    react: "react",
+    typescript: "typescript",
+  };
+  const mapped = aliases[key];
+  return mapped ? techStacks[mapped] : undefined;
+}
+
 export const keywords = [
   "youmi",
   "flutter",

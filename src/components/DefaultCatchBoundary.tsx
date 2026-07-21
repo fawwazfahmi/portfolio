@@ -16,7 +16,7 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
     })
 
     return (
-        <div className="pt-24 min-h-screen bg-background flex items-center justify-center px-6">
+        <div className="min-h-screen bg-background flex items-center justify-center px-6">
             <FadeIn>
                 <AsciiFrame title="ERR.CRITICAL" className="max-w-lg bg-background">
                     <div className="p-8 text-center space-y-6">

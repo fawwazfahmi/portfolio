@@ -1,142 +1,278 @@
-import React, { useEffect, useState } from "react";
-import { Button } from "./ui/button";
+import React, { useEffect, useRef } from "react";
 import FadeIn from "./FadeIn";
 import { Link } from "@tanstack/react-router";
-import { cn } from "~/lib/utils";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
 
-const names = ["FWZ", "FAWWAZ", "FAHMI", "WAZIE", "FWZFHMY"];
+/** Dot grid geometry, straight from the design spec. */
+const GAP = 26;
+const RADIUS = 160;
+const IDLE = -9999;
+
+/**
+ * The signature hero interaction: a field of paper-grey dots that swell and
+ * turn green near the cursor. The tracked point eases toward the real pointer
+ * at 0.06/frame, which reads as a fluid ~500ms trailing follow.
+ *
+ * All canvas work lives in an effect — this renders on the server too, where
+ * `window` and `document` do not exist.
+ */
+function HeroDotField() {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let width = 0;
+        let height = 0;
+        let cols = 0;
+        let rows = 0;
+        let rafId = 0;
+
+        const mouse = { x: IDLE, y: IDLE, tx: IDLE, ty: IDLE };
+
+        const paint = () => {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    const x = i * GAP;
+                    const y = j * GAP;
+                    const dx = x - mouse.x;
+                    const dy = y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const t = Math.max(0, 1 - dist / RADIUS);
+                    const e = t * t * (3 - 2 * t); // smoothstep on proximity
+                    const rad = 0.9 + e * 3.6;
+                    // paper grey rgb(211,206,193) -> accent green rgb(63,125,90)
+                    const cr = Math.round(211 - e * (211 - 63));
+                    const cg = Math.round(206 - e * (206 - 125));
+                    const cb = Math.round(193 - e * (193 - 90));
+                    const alpha = 0.3 + e * 0.55;
+                    ctx.beginPath();
+                    ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha})`;
+                    ctx.arc(x, y, rad, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        };
+
+        const resize = () => {
+            const rect = canvas.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            if (!width || !height) return;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cols = Math.ceil(width / GAP) + 1;
+            rows = Math.ceil(height / GAP) + 1;
+            // Keep the idle field visible while the animation loop is off.
+            if (reduceMotion) paint();
+        };
+
+        const draw = () => {
+            mouse.x += (mouse.tx - mouse.x) * 0.06;
+            mouse.y += (mouse.ty - mouse.y) * 0.06;
+            paint();
+            rafId = window.requestAnimationFrame(draw);
+        };
+
+        const onMove = (e: MouseEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            mouse.tx = e.clientX - rect.left;
+            mouse.ty = e.clientY - rect.top;
+        };
+        const onLeave = () => {
+            mouse.tx = IDLE;
+            mouse.ty = IDLE;
+        };
+
+        resize();
+        window.addEventListener("resize", resize);
+
+        if (!reduceMotion) {
+            draw();
+            window.addEventListener("mousemove", onMove, { passive: true });
+            window.addEventListener("mouseout", onLeave, { passive: true });
+        }
+
+        // React StrictMode double-mounts in dev: without this the first loop
+        // would keep running forever alongside the second one.
+        return () => {
+            window.cancelAnimationFrame(rafId);
+            window.removeEventListener("resize", resize);
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseout", onLeave);
+        };
+    }, []);
+
+    return (
+        <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+            style={{
+                WebkitMaskImage: "linear-gradient(to bottom, #000, transparent 86%)",
+                maskImage: "linear-gradient(to bottom, #000, transparent 86%)",
+            }}
+        />
+    );
+}
+
+/** The fake shell session in the hero's terminal card. */
+function TerminalCard() {
+    const { language } = useLanguage();
+    const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
+
+    return (
+        <div className="relative">
+            <span aria-hidden="true" className="absolute -left-3.5 -top-3.5 font-term text-base text-[#c3bdae]">
+                +
+            </span>
+            <span aria-hidden="true" className="absolute -bottom-3.5 -right-3.5 font-term text-base text-[#c3bdae]">
+                +
+            </span>
+
+            <div className="overflow-hidden rounded-xl border border-line-strong bg-terminal shadow-[0_40px_80px_-48px_rgba(0,0,0,0.6)]">
+                <div className="flex items-center gap-2 border-b border-terminal-line bg-terminal-bar px-4 py-[11px]">
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#3a3b2e]" />
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#3a3b2e]" />
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-[#3a3b2e]" />
+                    <span className="ml-2 font-mono text-[11px] tracking-[0.06em] text-[#7c7d6c]">
+                        {t("terminal.title")}
+                    </span>
+                </div>
+
+                <div className="px-[22px] pt-[22px] pb-[26px] font-term text-[13px] leading-[2]">
+                    <div>
+                        <span className="text-term-prompt">$</span>{" "}
+                        <span className="text-term-cmd">whoami</span>
+                    </div>
+                    <div className="text-term-out">{t("terminal.whoamiOut")}</div>
+
+                    <div className="mt-1.5">
+                        <span className="text-term-prompt">$</span>{" "}
+                        <span className="text-term-cmd">ls ./stack</span>
+                    </div>
+                    <div className="text-[#c9caa8]">{t("terminal.stackOut")}</div>
+
+                    <div className="mt-1.5">
+                        <span className="text-term-prompt">$</span>{" "}
+                        <span className="text-term-cmd">deploy --to production</span>
+                    </div>
+                    <div className="text-term-out">
+                        [<span className="text-term-prompt">██████████</span>] 100%
+                    </div>
+                    <div className="text-term-prompt">{t("terminal.shipped")}</div>
+
+                    <div className="mt-1.5 text-term-cmd">
+                        <span className="text-term-prompt">$</span>{" "}
+                        <span
+                            aria-hidden="true"
+                            className="blink-caret inline-block h-4 w-[9px] -mb-[3px] bg-term-prompt"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export default function Hero() {
     const { language } = useLanguage();
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [currentNameIndex, setCurrentNameIndex] = useState(0);
-    const [displayText, setDisplayText] = useState("");
-    const [isDeleting, setIsDeleting] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    useEffect(() => {
-        const currentName = names[currentNameIndex];
-        const typeSpeed = isDeleting ? 50 : 100;
-        const pauseTime = 2000;
-
-        const timeout = setTimeout(() => {
-            if (!isDeleting) {
-                // Typing
-                if (displayText.length < currentName.length) {
-                    setDisplayText(currentName.slice(0, displayText.length + 1));
-                } else {
-                    // Finished typing, pause then start deleting
-                    setTimeout(() => setIsDeleting(true), pauseTime);
-                }
-            } else {
-                // Deleting
-                if (displayText.length > 0) {
-                    setDisplayText(displayText.slice(0, -1));
-                } else {
-                    // Finished deleting, move to next name
-                    setIsDeleting(false);
-                    setCurrentNameIndex((prev) => (prev + 1) % names.length);
-                }
-            }
-        }, typeSpeed);
-
-        return () => clearTimeout(timeout);
-    }, [displayText, isDeleting, currentNameIndex]);
+    const stats = [
+        { value: t("hero.stat1Value"), label: t("hero.stat1Label") },
+        { value: t("hero.stat2Value"), label: t("hero.stat2Label") },
+        { value: t("hero.stat3Value"), label: t("hero.stat3Label") },
+    ];
 
     return (
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-            {/* Background Cyber-Grid */}
-            <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-            </div>
+        <section className="relative overflow-hidden px-[22px] pt-[52px] pb-10 nav:px-10 nav:pt-[78px] nav:pb-16">
+            <HeroDotField />
 
-            {/* ASCII Decorative Corners */}
-            <div className="absolute top-32 left-8 font-press-start text-pink-500/40 select-none animate-pulse hidden lg:block text-[8px] leading-relaxed">
-                {`╔═══════════════`}
-                <br />
-                {`║ [ SYSRUN.v4 ]`}
-            </div>
-            <div className="absolute bottom-12 right-8 font-press-start text-pink-500/40 select-none animate-pulse hidden lg:block text-[8px] leading-relaxed text-right">
-                {`              ║`}
-                <br />
-                {`══════════════╝`}
-            </div>
+            <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-14 nav:grid-cols-[1.05fr_0.95fr]">
+                <div>
+                    <FadeIn>
+                        <div className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-[#e8e4da] px-[13px] py-1.5">
+                            <span
+                                aria-hidden="true"
+                                className="h-[7px] w-[7px] rounded-full bg-accent shadow-[0_0_8px_rgba(63,125,90,0.6)]"
+                            />
+                            <span className="font-mono text-[11px] tracking-[0.14em] text-body-soft">
+                                {t("hero.available")}
+                            </span>
+                        </div>
+                    </FadeIn>
 
-            <div className="container relative z-10 px-6 mx-auto text-center">
-                <FadeIn>
-                    <div className="inline-block px-4 py-1 mb-8 border border-green-500/30 rounded-full bg-green-500/5 backdrop-blur-sm">
-                        <span className="font-press-start text-[9px] text-green-500 animate-pulse tracking-tight flex items-center gap-2">
-                            <span className="w-2 h-2 bg-green-500 rounded-full" />
-                            {t("hero.available")}
-                        </span>
-                    </div>
-                </FadeIn>
+                    <FadeIn delay={80}>
+                        <p className="mt-[30px] font-mono text-xs tracking-[0.14em] text-accent">
+                            {t("hero.eyebrow")}
+                        </p>
 
-                <FadeIn delay={200}>
-                    <h1 className="relative text-4xl md:text-6xl lg:text-8xl tracking-tighter text-foreground mb-6">
-                        <span className="relative inline-block hover:scale-105 transition-transform duration-500">
-                            {"<"}
-                            <span className="text-pink-500">{displayText}</span>
-                            <span className="animate-blink text-white">|</span>
-                            <span className="text-pink-500">{" />"}</span>
-                        </span>
-                    </h1>
-                </FadeIn>
-
-                <FadeIn delay={400}>
-                    <div className="max-w-3xl mx-auto">
-                        <h2 className="text-xl md:text-2xl lg:text-3xl text-muted-foreground leading-tight">
-                            {t("hero.tagline1")} <span className="text-foreground">{t("hero.tagline2")}</span> &
-                            <br />
-                            {t("hero.tagline3")} <span className="text-pink-500">{t("hero.tagline4")}</span>.
-                        </h2>
-                    </div>
-                </FadeIn>
-
-                <FadeIn delay={600} className="mt-12">
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                        <Button
-                            size="lg"
-                            variant="ascii"
-                            className="group/btn h-14 px-8 min-w-[200px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white transition-all duration-[250ms] hover-glitch rounded-none"
-                            asChild
+                        <h1
+                            className="mt-3.5 max-w-[900px] font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.025em] text-ink nav:text-[84px]"
+                            style={{ textWrap: "balance" } as React.CSSProperties}
                         >
-                            <Link to="/projects">
-                                <span className="mr-2 group-hover/btn:translate-x-1 group-active/btn:translate-x-1 transition-transform inline-block">{">>"}</span>
-                                {t("hero.viewProjects")}
+                            {t("hero.headlineLead")}{" "}
+                            <span className="underline decoration-accent decoration-[3px] underline-offset-[9px]">
+                                {t("hero.headlineAccent")}
+                            </span>
+                        </h1>
+
+                        <p className="mt-[30px] max-w-[600px] font-mono text-base leading-[1.75] text-body-soft">
+                            {t("hero.intro")}
+                        </p>
+                    </FadeIn>
+
+                    <FadeIn delay={160}>
+                        <div className="mt-[38px] flex flex-wrap gap-3.5">
+                            <Link
+                                to="/projects"
+                                className="inline-flex items-center gap-2 rounded-[7px] bg-ink px-[26px] py-[15px] font-mono text-[13px] font-semibold tracking-[0.06em] text-paper no-underline transition-colors hover:bg-body"
+                            >
+                                {">> "}
+                                {t("hero.viewWork")}
                             </Link>
-                        </Button>
+                            <Link
+                                to="/"
+                                hash="contact-me"
+                                className="inline-flex items-center gap-2 rounded-[7px] border border-ink px-[26px] py-[15px] font-mono text-[13px] tracking-[0.06em] text-ink no-underline transition-colors hover:bg-band"
+                            >
+                                {">> "}
+                                {t("hero.startProject")}
+                            </Link>
+                        </div>
+                    </FadeIn>
+                </div>
 
-                        <Link
-                            to="/"
-                            hash="contact-me"
-                            className="group/btn h-14 px-8 min-w-[200px] inline-flex items-center justify-center font-press-start text-[10px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white transition-all duration-[250ms] uppercase hover-glitch"
-                        >
-                            <span className="mr-2 group-hover/btn:translate-x-1 group-active/btn:translate-x-1 transition-transform inline-block">{">>"}</span>
-                            {t("hero.contactMe")}
-                        </Link>
-                    </div>
+                <FadeIn delay={240}>
+                    <TerminalCard />
                 </FadeIn>
             </div>
 
-            {/* Scroll indicator */}
-            <div className={cn(
-                "fixed bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 transition-opacity duration-500",
-                isScrolled ? "opacity-0" : "opacity-40"
-            )}>
-                <span className="font-press-start text-[8px] animate-bounce">v</span>
-                <span className="font-mono text-[10px] tracking-widest uppercase">{t("hero.scroll")}</span>
+            <div className="relative mx-auto max-w-[1120px]">
+                <FadeIn>
+                    <dl className="mt-16 flex flex-wrap gap-14 border-t border-line pt-8">
+                        {stats.map((stat) => (
+                            <div key={stat.label}>
+                                <dd className="font-display text-[40px] font-bold tracking-[-0.02em] text-ink">
+                                    {stat.value}
+                                </dd>
+                                <dt className="mt-1 font-mono text-[11px] tracking-[0.12em] text-muted-2">
+                                    {stat.label}
+                                </dt>
+                            </div>
+                        ))}
+                    </dl>
+                </FadeIn>
             </div>
         </section>
     );

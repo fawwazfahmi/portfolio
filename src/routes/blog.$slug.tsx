@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/$slug")({
     component: BlogPost,
     notFoundComponent: () => {
         return (
-            <div className="pt-24 min-h-screen bg-background flex items-center justify-center">
+            <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
                     <h1 className="font-press-start text-2xl mb-4">POST_NOT_FOUND</h1>
                     <p className="text-muted-foreground mb-8">The blog post you're looking for doesn't exist.</p>
@@ -137,7 +137,7 @@ function BlogPost() {
     };
 
     return (
-        <div className="pt-24 min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             <main className="px-6 lg:px-[20vw] py-16">
                 {/* Back Link */}
                 <FadeIn>

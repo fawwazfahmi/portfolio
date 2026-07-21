@@ -1,11 +1,9 @@
 import React, { useState, useCallback } from "react";
-import { Mail, Paperclip, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "./ui/button";
-import SectionHeader from "./SectionHeader";
 import FadeIn from "./FadeIn";
 import { submitContactForm } from "~/server/contact";
-import AsciiFrame from "./AsciiFrame";
+import { email as contactEmail } from "~/lib/constants";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
 
@@ -15,16 +13,21 @@ type FormErrors = {
     message?: string;
 };
 
+const fieldClass = (hasError: boolean) =>
+    [
+        "w-full rounded-[7px] border bg-transparent px-4 py-3 font-mono text-sm text-paper",
+        "placeholder:text-[#6b675d] outline-none transition-colors",
+        hasError ? "border-[#a45b4e] focus:border-[#a45b4e]" : "border-[#3a3934] focus:border-accent-light",
+    ].join(" ");
+
 export default function Contact({ index }: { index?: string }) {
     const { language } = useLanguage();
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
-    const [copied, setCopied] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
     const [errors, setErrors] = useState<FormErrors>({});
     const [touched, setTouched] = useState<Record<string, boolean>>({});
-    const email = "fwzfhmy@gmail.com";
 
     const validateField = useCallback((field: keyof typeof formData, value: string): string | undefined => {
         switch (field) {
@@ -70,17 +73,9 @@ export default function Contact({ index }: { index?: string }) {
             formData.message.trim().length >= 10;
     };
 
-    const handleCopy = async () => {
-        await navigator.clipboard.writeText(email);
-        setCopied(true);
-        toast.success(t("toast.emailCopied"));
-        setTimeout(() => setCopied(false), 2000);
-    };
-
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        // Validate all fields
         const newErrors: FormErrors = {
             name: validateField("name", formData.name),
             email: validateField("email", formData.email),
@@ -89,7 +84,6 @@ export default function Contact({ index }: { index?: string }) {
         setErrors(newErrors);
         setTouched({ name: true, email: true, message: true });
 
-        // Check if there are any errors
         if (Object.values(newErrors).some(error => error !== undefined)) {
             return;
         }
@@ -111,191 +105,151 @@ export default function Contact({ index }: { index?: string }) {
     };
 
     return (
-        <section id="contact-me" className="py-32 px-6 lg:px-[20vw] bg-background">
-            <SectionHeader
-                title={t("section.contact")}
-                ascii={`╔═════════╗\n║ CONTACT ║\n╚═════════╝`}
-                index={index}
-            />
+        <section id="contact-me" className="mx-auto max-w-[1120px] px-[22px] pt-13 pb-8 nav:px-10 nav:pt-[88px] nav:pb-10">
+            <FadeIn>
+                <div className="relative overflow-hidden rounded-2xl border border-line bg-ink px-[26px] py-10 text-paper nav:px-12 nav:py-14">
+                    {/* Subtle dot grid in the top-right corner. */}
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:22px_22px]"
+                        style={{
+                            WebkitMaskImage: "radial-gradient(120% 120% at 100% 0%, #000, transparent 70%)",
+                            maskImage: "radial-gradient(120% 120% at 100% 0%, #000, transparent 70%)",
+                        }}
+                    />
 
-            <AsciiFrame title="COMM_UPLINK">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start max-w-6xl mx-auto p-8">
-                    {/* Left: Contact Info / ASCII Terminal UI */}
-                    <FadeIn>
-                        <div className="flex justify-center lg:justify-start pt-8">
-                            <AsciiFrame
-                                title="USER_UPLINK.v4"
-                                className="w-[320px] sm:w-[380px] bg-background"
+                    <div className="relative">
+                        <p className="font-mono text-xs tracking-[0.14em] text-accent-light">
+                            {index ? `[ ${index} ] ` : ""}
+                            {t("contact.eyebrow")}
+                        </p>
+
+                        <h2
+                            className="mt-4 max-w-[660px] font-display text-[32px] font-semibold leading-[1.05] tracking-[-0.02em] nav:text-[52px]"
+                            style={{ textWrap: "balance" } as React.CSSProperties}
+                        >
+                            {t("contact.headline")}
+                        </h2>
+
+                        <p className="mt-[22px] max-w-[540px] font-mono text-[15px] leading-[1.7] text-[#b7b2a7]">
+                            {t("contact.body")}
+                        </p>
+
+                        <div className="mt-[34px] flex flex-wrap gap-3.5">
+                            <a
+                                href={`mailto:${contactEmail}`}
+                                className="inline-flex items-center gap-2 rounded-[7px] bg-accent px-[26px] py-[15px] font-mono text-[13px] font-semibold tracking-[0.06em] text-[#06170e] no-underline transition-colors hover:bg-accent-light"
                             >
-                                <div className="p-8 sm:p-10 font-mono space-y-8">
-                                    <div className="space-y-2 border-b border-dashed border-foreground/20 pb-6">
-                                        <h4 className="text-xl font-press-start tracking-tight uppercase">{t("contact.connect")}</h4>
-                                        <div className="flex items-center gap-2">
-                                            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                                            <p className="text-muted-foreground text-[8px] uppercase tracking-tighter">
-                                                {t("contact.status")}
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <div className="space-y-6">
-                                        <div className="flex flex-col gap-2">
-                                            <span className="text-[10px] text-muted-foreground uppercase">{t("contact.directAccess")}</span>
-                                            <Button
-                                                variant="ascii"
-                                                onClick={handleCopy}
-                                                className="group/btn w-full justify-start gap-4 text-[10px] px-4 py-6 hover-glitch"
-                                            >
-                                                {copied ? <Mail className="w-4 h-4 text-pink-500" /> : <Mail className="w-4 h-4" />}
-                                                <span className="flex items-center">
-                                                    <span className="mr-2 group-hover/btn:translate-x-1 group-active/btn:translate-x-1 transition-transform inline-block">{">>"}</span>
-                                                    {copied ? t("contact.emailCopied") : t("contact.copyEmail")}
-                                                    <span className="ml-1 w-2 h-4 bg-foreground animate-blink" />
-                                                </span>
-                                            </Button>
-                                        </div>
-
-                                        <div className="flex flex-col gap-2">
-                                            <span className="text-[10px] text-muted-foreground uppercase">{t("contact.documentation")}</span>
-                                            <Button
-                                                variant="ascii"
-                                                className="group/btn w-full justify-start gap-4 text-[10px] px-4 py-6 hover-glitch"
-                                                asChild
-                                            >
-                                                <a href="/Resume Fawwaz Fahmi - latest August 2023.pdf" target="_blank" rel="noopener noreferrer">
-                                                    <Paperclip className="w-4 h-4" />
-                                                    <span className="flex items-center">
-                                                        <span className="mr-2 group-hover/btn:translate-x-1 group-active/btn:translate-x-1 transition-transform inline-block">{">>"}</span>
-                                                        {t("contact.viewResume")}
-                                                        <span className="ml-1 w-2 h-4 bg-foreground animate-blink opacity-50" />
-                                                    </span>
-                                                </a>
-                                            </Button>
-                                        </div>
-                                    </div>
-
-                                    <div className="pt-8 border-t border-dashed border-foreground/20 text-center space-y-3">
-                                        <div className="font-mono text-[8px] text-muted-foreground/40 leading-tight flex flex-col gap-1">
-                                            <span>{t("contact.deviceId")}</span>
-                                            <span>{t("contact.location")}</span>
-                                        </div>
-                                        <div className="font-press-start text-[6px] text-pink-500/40 animate-pulse">
-                                            {t("contact.waiting")}
-                                        </div>
-                                    </div>
-                                </div>
-                            </AsciiFrame>
+                                {">> "}
+                                {t("contact.emailMe")}
+                            </a>
+                            <a
+                                href="/Resume Fawwaz Fahmi - latest August 2023.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-[7px] border border-[#3a3934] px-[26px] py-[15px] font-mono text-[13px] tracking-[0.06em] text-paper no-underline transition-colors hover:bg-[#26251f]"
+                            >
+                                {">> "}
+                                {t("contact.viewResume")}
+                            </a>
                         </div>
-                    </FadeIn>
 
-                    {/* Right: Modern Form */}
-                    <FadeIn delay={200}>
-                        <div className="space-y-8 font-mono">
-                            <div className="space-y-2">
-                                <h4 className="text-xl font-press-start text-pink-500 uppercase tracking-tighter">
-                                    {t("contact.sendMessage")}
-                                </h4>
-                                <div className="h-0.5 w-full bg-pink-500/20" />
-                            </div>
+                        {/* The prototype stops at the two buttons; the live site
+                            keeps its working contact form, restyled for the panel. */}
+                        <form onSubmit={handleSubmit} className="mt-12 max-w-[640px] border-t border-[#2f2e28] pt-10">
+                            <h3 className="font-mono text-xs tracking-[0.14em] text-accent-light">
+                                {t("contact.sendMessage")}
+                            </h3>
 
-                            <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("contact.name")}</label>
-                                        <input
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            onBlur={handleBlur}
-                                            placeholder={t("contact.namePlaceholder")}
-                                            className={`w-full bg-background border-2 p-4 outline-none transition-all duration-[250ms] text-sm ${
-                                                errors.name && touched.name
-                                                    ? "border-red-500 focus:border-red-500"
-                                                    : "border-border focus:border-pink-500"
-                                            }`}
-                                        />
-                                        {errors.name && touched.name && (
-                                            <p className="text-red-500 text-[10px] font-mono">{">>"} {errors.name}</p>
-                                        )}
-                                    </div>
-                                    <div className="space-y-2">
-                                        <label className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("contact.email")}</label>
-                                        <input
-                                            name="email"
-                                            type="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            onBlur={handleBlur}
-                                            placeholder={t("contact.emailPlaceholder")}
-                                            className={`w-full bg-background border-2 p-4 outline-none transition-all duration-[250ms] text-sm ${
-                                                errors.email && touched.email
-                                                    ? "border-red-500 focus:border-red-500"
-                                                    : "border-border focus:border-pink-500"
-                                            }`}
-                                        />
-                                        {errors.email && touched.email && (
-                                            <p className="text-red-500 text-[10px] font-mono">{">>"} {errors.email}</p>
-                                        )}
-                                    </div>
-                                </div>
-
-                                <div className="space-y-2">
-                                    <label className="text-[10px] text-muted-foreground uppercase tracking-widest">{t("contact.message")}</label>
-                                    <textarea
-                                        name="message"
-                                        value={formData.message}
+                            <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label
+                                        htmlFor="contact-name"
+                                        className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
+                                    >
+                                        {t("contact.name")}
+                                    </label>
+                                    <input
+                                        id="contact-name"
+                                        name="name"
+                                        value={formData.name}
                                         onChange={handleChange}
                                         onBlur={handleBlur}
-                                        rows={6}
-                                        placeholder={t("contact.messagePlaceholder")}
-                                        className={`w-full bg-background border-2 p-4 outline-none transition-all duration-[250ms] text-sm resize-none ${
-                                            errors.message && touched.message
-                                                ? "border-red-500 focus:border-red-500"
-                                                : "border-border focus:border-pink-500"
-                                        }`}
+                                        placeholder={t("contact.namePlaceholder")}
+                                        aria-invalid={Boolean(errors.name && touched.name)}
+                                        className={`mt-2 ${fieldClass(Boolean(errors.name && touched.name))}`}
                                     />
-                                    {errors.message && touched.message && (
-                                        <p className="text-red-500 text-[10px] font-mono">{">>"} {errors.message}</p>
+                                    {errors.name && touched.name && (
+                                        <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.name}</p>
                                     )}
                                 </div>
 
-                                <Button
-                                    type="submit"
-                                    variant="ascii"
-                                    disabled={isSubmitting || !isFormValid()}
-                                    className="group/btn w-full sm:w-auto px-8 py-6 hover-glitch disabled:opacity-50 disabled:cursor-not-allowed"
-                                >
-                                    {isSubmitting ? (
-                                        <>
-                                            <span className="mr-2">{">>"}</span>
-                                            {t("contact.transmitting")}
-                                        </>
-                                    ) : (
-                                        <>
-                                            <span className="mr-2 group-hover/btn:translate-x-1 group-active/btn:translate-x-1 transition-transform inline-block">{">>"}</span>
-                                            {t("contact.submit")} <Send className="w-4 h-4 ml-2" />
-                                        </>
+                                <div>
+                                    <label
+                                        htmlFor="contact-email"
+                                        className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
+                                    >
+                                        {t("contact.email")}
+                                    </label>
+                                    <input
+                                        id="contact-email"
+                                        name="email"
+                                        type="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        onBlur={handleBlur}
+                                        placeholder={t("contact.emailPlaceholder")}
+                                        aria-invalid={Boolean(errors.email && touched.email)}
+                                        className={`mt-2 ${fieldClass(Boolean(errors.email && touched.email))}`}
+                                    />
+                                    {errors.email && touched.email && (
+                                        <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.email}</p>
                                     )}
-                                </Button>
-                            </form>
-
-                            <div className="mt-12 p-6 border border-dashed border-border rounded-xl bg-foreground/5">
-                                <div className="font-mono text-[10px] text-muted-foreground/60 leading-relaxed">
-                                    {`[ LOG: ${new Date().toISOString()} ]`}
-                                    <br />
-                                    {language === "en"
-                                        ? `[ INFO: Messages are delivered via Resend_API_v1.0 ]`
-                                        : `[ INFO: Mesej dihantar melalui Resend_API_v1.0 ]`}
-                                    <br />
-                                    {language === "en"
-                                        ? `[ INFO: Secure encryption: AES-256 enabled ]`
-                                        : `[ INFO: Enkripsi selamat: AES-256 diaktifkan ]`}
                                 </div>
                             </div>
-                        </div>
-                    </FadeIn>
+
+                            <div className="mt-5">
+                                <label
+                                    htmlFor="contact-message"
+                                    className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8f8a7e]"
+                                >
+                                    {t("contact.message")}
+                                </label>
+                                <textarea
+                                    id="contact-message"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    onBlur={handleBlur}
+                                    rows={5}
+                                    placeholder={t("contact.messagePlaceholder")}
+                                    aria-invalid={Boolean(errors.message && touched.message)}
+                                    className={`mt-2 resize-none ${fieldClass(Boolean(errors.message && touched.message))}`}
+                                />
+                                {errors.message && touched.message && (
+                                    <p className="mt-1.5 font-mono text-[11px] text-[#d99286]">{">> "}{errors.message}</p>
+                                )}
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={isSubmitting || !isFormValid()}
+                                className="mt-6 inline-flex items-center gap-2 rounded-[7px] bg-accent px-[26px] py-[13px] font-mono text-[13px] font-semibold tracking-[0.06em] text-[#06170e] transition-colors hover:bg-accent-light disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {isSubmitting ? (
+                                    <>{">> "}{t("contact.transmitting")}</>
+                                ) : (
+                                    <>
+                                        {">> "}
+                                        {t("contact.submit")}
+                                        <Send className="h-4 w-4" aria-hidden="true" />
+                                    </>
+                                )}
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </AsciiFrame>
+            </FadeIn>
         </section>
     );
 }
