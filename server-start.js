@@ -27,6 +27,10 @@ const MIME_TYPES = {
     '.woff2': 'font/woff2',
     '.ttf': 'font/ttf',
     '.pdf': 'application/pdf',
+    '.txt': 'text/plain; charset=utf-8',
+    '.xml': 'application/xml; charset=utf-8',
+    '.webmanifest': 'application/manifest+json; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
 }
 
 const server = createServer(async (req, res) => {
@@ -34,7 +38,9 @@ const server = createServer(async (req, res) => {
         const url = new URL(req.url, `http://${req.headers.host}`)
         const pathname = url.pathname
 
-        if (pathname.startsWith('/assets/') || pathname.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|pdf)$/)) {
+        // .txt/.xml/.webmanifest matter here: without them robots.txt and
+        // sitemap.xml fall through to the SPA handler and 404 as HTML.
+        if (pathname.startsWith('/assets/') || pathname.match(/\.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|pdf|txt|xml|webmanifest|json)$/)) {
             const decodedPathname = decodeURIComponent(pathname)
             const filePath = join(process.cwd(), 'dist/client', decodedPathname)
 
@@ -44,10 +50,18 @@ const server = createServer(async (req, res) => {
                     const ext = pathname.substring(pathname.lastIndexOf('.'))
                     const contentType = MIME_TYPES[ext] || 'application/octet-stream'
 
+                    // Content-hashed bundles under /assets/ are safe to cache
+                    // forever. Root-level files (favicons, manifest, og images)
+                    // keep stable names, so cache them briefly or a stale copy
+                    // sticks at the edge after an update.
+                    const cacheControl = pathname.startsWith('/assets/')
+                        ? 'public, max-age=31536000, immutable'
+                        : 'public, max-age=3600'
+
                     res.writeHead(200, {
                         'Content-Type': contentType,
                         'Content-Length': stats.size,
-                        'Cache-Control': 'public, max-age=31536000, immutable',
+                        'Cache-Control': cacheControl,
                     })
 
                     createReadStream(filePath).pipe(res)

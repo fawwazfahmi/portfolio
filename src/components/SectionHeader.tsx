@@ -1,50 +1,42 @@
 import React from "react";
 import FadeIn from "./FadeIn";
-import { useLanguage } from "~/context/LanguageContext";
-import { getTranslation } from "~/lib/translations";
 
 interface SectionHeaderProps {
     title: string;
     subtitle?: string;
+    /**
+     * Retained so the pre-redesign call sites keep type-checking. The refined
+     * terminal design replaces the ASCII art blocks with the `[ 0X ]` marker,
+     * so this is intentionally not rendered.
+     */
     ascii?: string;
     index?: string;
+    /** Optional right-aligned action, e.g. the "ALL PROJECTS →" link. */
+    action?: React.ReactNode;
 }
 
-export default function SectionHeader({ title, ascii, index }: SectionHeaderProps) {
-    const { language } = useLanguage();
-    const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
-
+export default function SectionHeader({ title, subtitle, index, action }: SectionHeaderProps) {
     return (
-        <div className="mb-20 space-y-4 w-full">
-            <FadeIn>
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 w-full">
-                    <div className="space-y-4 max-w-2xl">
-                        {index && (
-                            <div className="font-press-start text-[10px] text-pink-500/60 mb-2">
-                                {`[ ${index} ]`}
-                            </div>
-                        )}
-                        <h2 className="text-4xl md:text-6xl font-press-start tracking-tighter uppercase leading-none">
-                            {title}
-                        </h2>
-                    </div>
-
-                    <div className="flex flex-col items-end gap-2">
-                        {ascii && (
-                            <div className="hidden lg:block">
-                                <pre className="font-mono text-[10px] leading-tight text-pink-500/20 select-none">
-                                    {ascii}
-                                </pre>
-                            </div>
-                        )}
-                        <div className="font-mono text-[8px] text-muted-foreground/30 flex gap-4 uppercase tracking-[0.2em] select-none">
-                            <span>{t("section.sectionStart")}</span>
-                            <span className="animate-pulse">{t("section.locked")}</span>
-                            <span className="hidden sm:inline">// {title.toUpperCase()}</span>
-                        </div>
-                    </div>
+        <FadeIn>
+            <div className="w-full">
+                <div className="flex flex-wrap items-baseline gap-4">
+                    {index && (
+                        <span className="font-mono text-[11px] tracking-[0.2em] text-muted-2">
+                            {`[ ${index} ]`}
+                        </span>
+                    )}
+                    <h2 className="m-0 font-display text-[34px] font-semibold leading-tight tracking-[-0.02em] text-ink">
+                        {title}
+                    </h2>
+                    {action && <div className="ml-auto">{action}</div>}
                 </div>
-            </FadeIn>
-        </div>
+
+                {subtitle && (
+                    <p className="mt-3.5 max-w-[560px] font-mono text-sm leading-relaxed text-muted">
+                        {subtitle}
+                    </p>
+                )}
+            </div>
+        </FadeIn>
     );
 }

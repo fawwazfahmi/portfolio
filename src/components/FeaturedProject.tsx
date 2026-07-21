@@ -1,102 +1,176 @@
 import React from "react";
-import { projects, getLocalizedProject } from "~/lib/projects";
+import { projects, getLocalizedProject, type Project } from "~/lib/projects";
 import { Link } from "@tanstack/react-router";
 import SectionHeader from "./SectionHeader";
 import FadeIn from "./FadeIn";
-import AsciiFrame from "./AsciiFrame";
-import { cn } from "~/lib/utils";
+import { techIcon } from "~/lib/constants";
 import { useLanguage } from "~/context/LanguageContext";
-import { getTranslation } from "~/lib/translations";
+import { getTranslation, type Language } from "~/lib/translations";
+
+function TechChip({ tech, compact = false }: { tech: string; compact?: boolean }) {
+    const icon = techIcon(tech);
+    return (
+        <span
+            className={`inline-flex items-center gap-1.5 rounded-[5px] border border-line-strong font-mono text-[11px] text-body-soft ${compact ? "px-2.5 py-[3px]" : "px-2.5 py-1"
+                }`}
+        >
+            {icon && <img src={icon} alt="" aria-hidden="true" className="h-3.5 w-3.5" loading="lazy" />}
+            {tech}
+        </span>
+    );
+}
+
+/** Striped placeholder shown when a project has no cover image yet. */
+function Placeholder({ className }: { className?: string }) {
+    return (
+        <div
+            aria-hidden="true"
+            className={`flex items-center justify-center bg-[repeating-linear-gradient(45deg,#e4e0d6,#e4e0d6_9px,#ded9cd_9px,#ded9cd_18px)] ${className ?? ""}`}
+        />
+    );
+}
+
+function ProjectMeta({ project, idx, language }: { project: Project; idx: number; language: Language }) {
+    const category = project.services[0]?.toUpperCase();
+    return (
+        <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[11px] tracking-[0.1em] text-accent">
+                {`PRJ.${String(idx).padStart(2, "0")}`}
+                {category ? ` · ${category}` : ""}
+            </span>
+            {project.tag && (
+                <span className="rounded-[5px] border border-line-warm bg-[#e8e4da] px-[7px] py-0.5 font-mono text-[10px] tracking-[0.12em] text-muted-2">
+                    {project.tag[language]}
+                </span>
+            )}
+        </div>
+    );
+}
 
 export default function FeaturedProject({ index }: { index?: string }) {
     const { language } = useLanguage();
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
-    const featuredProjects = projects.filter((p) => p.featured).slice(0, 3);
+
+    // The design's composition is one full-width feature plus a two-up row.
+    // Featured projects come first; if there are fewer than three, the row is
+    // topped up from the rest of the catalogue rather than left half-empty.
+    const featuredFirst = [
+        ...projects.filter((p) => p.featured),
+        ...projects.filter((p) => !p.featured),
+    ].slice(0, 3);
+    const [lead, ...rest] = featuredFirst;
+    const leadLocalized = lead ? getLocalizedProject(lead, language) : null;
 
     return (
-        <section className="py-32 px-6 lg:px-[20vw]">
-            <SectionHeader
-                title={t("section.projects")}
-                ascii={`╔════════════════╗\n║ PROJECTS.EXE   ║\n╚════════════════╝`}
-                index={index}
+        <section
+            id="work"
+            className="relative overflow-hidden border-y border-line-soft bg-band"
+        >
+            {/* Decorative dot grid, faded out away from the top-right corner. */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(rgba(60,58,51,0.07)_1px,transparent_1px)] bg-[size:26px_26px]"
+                style={{
+                    WebkitMaskImage: "radial-gradient(80% 80% at 100% 0%, #000, transparent 58%)",
+                    maskImage: "radial-gradient(80% 80% at 100% 0%, #000, transparent 58%)",
+                }}
             />
 
-            <div className={cn(
-                "grid grid-cols-1 gap-8",
-                featuredProjects.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
-            )}>
-                {featuredProjects.map((project, idx) => {
-                    const localized = getLocalizedProject(project, language);
-                    return (
-                        <FadeIn key={project.title} delay={idx * 150}>
-                            <Link to="/projects" className="block h-full">
-                                <AsciiFrame
-                                    title={`PRJ.${String(idx + 1).padStart(2, "0")}`}
-                                    className="h-full bg-background group/card hover:border-pink-500/30 active:border-pink-500/30 transition-colors"
-                                >
-                                    <div className="flex flex-col h-full">
-                                        {/* Image */}
-                                        {project.coverImage && (
-                                            <div className="p-2 pb-0">
-                                                <div className="aspect-[16/10] overflow-hidden border border-foreground/10 bg-zinc-800 flex items-center justify-center">
-                                                    <img
-                                                        src={project.coverImage}
-                                                        alt={project.title}
-                                                        loading="lazy"
-                                                        className="max-w-full max-h-full object-contain grayscale group-hover/card:grayscale-0 group-active/card:grayscale-0 transition-all duration-300"
-                                                    />
-                                                </div>
-                                            </div>
-                                        )}
+            <div className="relative z-10 mx-auto max-w-[1120px] px-[22px] py-12 nav:px-10 nav:py-[72px]">
+                <SectionHeader
+                    title={t("section.projects")}
+                    subtitle={t("section.projects.subtitle")}
+                    index={index}
+                    action={
+                        <Link
+                            to="/projects"
+                            className="font-mono text-xs tracking-[0.1em] text-accent no-underline hover:text-accent-dark"
+                        >
+                            {t("section.projects.viewAll")}
+                        </Link>
+                    }
+                />
 
-                                        <div className="p-6 flex flex-col flex-grow gap-4">
-                                            <h4 className="font-press-start text-sm uppercase leading-tight group-hover/card:text-pink-500 group-active/card:text-pink-500 transition-colors">
-                                                {project.title}
-                                            </h4>
-
-                                            <p className="font-mono text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                                                {localized.description}
-                                            </p>
-
-                                            {/* Tech Stack */}
-                                            <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-dashed border-foreground/10">
-                                                {localized.stack.slice(0, 3).map((tech) => (
-                                                    <span
-                                                        key={tech}
-                                                        className="font-mono text-[10px] text-muted-foreground/60 px-2 py-0.5 border border-foreground/10"
-                                                    >
-                                                        {tech}
-                                                    </span>
-                                                ))}
-                                                {localized.stack.length > 3 && (
-                                                    <span className="font-mono text-[10px] text-muted-foreground/40">
-                                                        +{localized.stack.length - 3}
-                                                    </span>
-                                                )}
-                                            </div>
-
-                                            {/* View link */}
-                                            <div className="font-press-start text-[8px] text-muted-foreground group-hover/card:text-pink-500 group-active/card:text-pink-500 transition-colors">
-                                                {">>"} {language === "en" ? "VIEW_DETAILS" : "LIHAT_BUTIRAN"}
-                                            </div>
-                                        </div>
+                <div className="mt-[38px] grid grid-cols-1 gap-[22px] nav:grid-cols-2">
+                    {/* Featured card */}
+                    {lead && leadLocalized && (
+                        <FadeIn className="nav:col-span-2">
+                            <Link
+                                to="/projects"
+                                className="group grid h-full grid-cols-1 overflow-hidden rounded-xl border border-line-warm bg-card no-underline transition-transform duration-[180ms] ease-out hover:-translate-y-[3px] nav:grid-cols-[1.05fr_1fr]"
+                            >
+                                {lead.coverImage ? (
+                                    <div className="flex min-h-[260px] items-center justify-center bg-[repeating-linear-gradient(45deg,#e4e0d6,#e4e0d6_9px,#ded9cd_9px,#ded9cd_18px)] p-8">
+                                        <img
+                                            src={lead.coverImage}
+                                            alt={lead.title}
+                                            loading="lazy"
+                                            className="max-h-[220px] w-full object-contain"
+                                        />
                                     </div>
-                                </AsciiFrame>
+                                ) : (
+                                    <Placeholder className="min-h-[260px]" />
+                                )}
+
+                                <div className="flex flex-col justify-center px-[34px] py-8">
+                                    <ProjectMeta project={lead} idx={0} language={language} />
+                                    <h3 className="mt-2.5 font-display text-[27px] font-semibold tracking-[-0.01em] text-ink">
+                                        {lead.title}
+                                    </h3>
+                                    <p className="mt-3 font-mono text-[13.5px] leading-[1.65] text-body-soft">
+                                        {leadLocalized.description}
+                                    </p>
+                                    <div className="mt-[18px] flex flex-wrap gap-2">
+                                        {leadLocalized.stack.map((tech) => (
+                                            <TechChip key={tech} tech={tech} />
+                                        ))}
+                                    </div>
+                                </div>
                             </Link>
                         </FadeIn>
-                    );
-                })}
-            </div>
+                    )}
 
-            <div className="mt-12 text-center">
-                <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 font-press-start text-[10px] text-muted-foreground hover:text-pink-500 active:text-pink-500 transition-colors"
-                >
-                    <span className="opacity-30">────</span>
-                    {language === "en" ? "[ VIEW_ALL_PROJECTS ]" : "[ LIHAT_SEMUA_PROJEK ]"}
-                    <span className="opacity-30">────</span>
-                </Link>
+                    {/* Two-up row */}
+                    {rest.map((project, i) => {
+                        const localized = getLocalizedProject(project, language);
+                        return (
+                            <FadeIn key={project.title} delay={(i + 1) * 100}>
+                                <Link
+                                    to="/projects"
+                                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-card no-underline transition-transform duration-[180ms] ease-out hover:-translate-y-[3px]"
+                                >
+                                    {project.coverImage ? (
+                                        <div className="flex h-[200px] items-center justify-center bg-[repeating-linear-gradient(45deg,#e4e0d6,#e4e0d6_9px,#ded9cd_9px,#ded9cd_18px)] p-6">
+                                            <img
+                                                src={project.coverImage}
+                                                alt={project.title}
+                                                loading="lazy"
+                                                className="max-h-full w-full object-contain"
+                                            />
+                                        </div>
+                                    ) : (
+                                        <Placeholder className="h-[200px]" />
+                                    )}
+
+                                    <div className="px-6 py-[22px]">
+                                        <ProjectMeta project={project} idx={i + 1} language={language} />
+                                        <h3 className="mt-2 font-display text-[22px] font-semibold text-ink">
+                                            {project.title}
+                                        </h3>
+                                        <p className="mt-2.5 font-mono text-[13px] leading-relaxed text-muted">
+                                            {localized.description}
+                                        </p>
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {localized.stack.map((tech) => (
+                                                <TechChip key={tech} tech={tech} />
+                                            ))}
+                                        </div>
+                                    </div>
+                                </Link>
+                            </FadeIn>
+                        );
+                    })}
+                </div>
             </div>
         </section>
     );

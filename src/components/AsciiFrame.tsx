@@ -6,55 +6,48 @@ interface AsciiFrameProps {
     title?: string;
     className?: string;
     titleClassName?: string;
-    borderColor?: string;
+    /**
+     * Legacy hook from the multi-hue ASCII design. The refined-terminal system
+     * is single-accent, so this is still accepted (call sites across the
+     * non-home routes pass it) but no longer changes the colour.
+     */
+    tint?: number | string;
     showHandle?: boolean;
 }
 
+/**
+ * A plain paper card: hairline border, warm card fill, soft radius. The old
+ * ASCII corner glyphs and per-card rainbow tints are gone; what survives is
+ * the mono `LABEL` header, which now reads as a terminal-style tag sitting
+ * inside the card rather than a chip straddling the border.
+ */
 export default function AsciiFrame({
     children,
     title,
     className,
     titleClassName,
-    borderColor = "border-foreground",
     showHandle = false,
 }: AsciiFrameProps) {
     return (
-        <div className={cn("relative group", className)}>
-            {/* Top Border */}
-            <div className="flex items-center w-full overflow-hidden select-none pointer-events-none mb-[-1px]">
-                <span className={cn("font-mono text-[10px]", borderColor.replace("border-", "text-"))}>╔</span>
-                {title ? (
-                    <>
-                        <span className={cn("font-mono text-[10px] mx-1", borderColor.replace("border-", "text-"))}>══</span>
-                        <span className={cn("font-press-start text-[8px] px-2 py-0.5 uppercase tracking-tighter bg-foreground text-background", titleClassName)}>
-                            {title}
-                        </span>
-                        <div className={cn("flex-grow border-t", borderColor)} style={{ borderTopWidth: '1px' }} />
-                    </>
-                ) : (
-                    <div className={cn("flex-grow border-t", borderColor)} style={{ borderTopWidth: '1px' }} />
-                )}
-                <span className={cn("font-mono text-[10px]", borderColor.replace("border-", "text-"))}>╗</span>
-            </div>
-
-            {/* Content with Side Borders */}
-            <div className={cn("flex")}>
-                <div className={cn("w-px self-stretch border-l", borderColor)} />
-                <div className="flex-grow overflow-hidden">
-                    {children}
+        <div className={cn("relative rounded-xl border border-line bg-card", className)}>
+            {title && (
+                <div
+                    className={cn(
+                        "select-none px-6 pt-5 font-mono text-[11px] tracking-[0.12em] text-accent",
+                        titleClassName,
+                    )}
+                >
+                    {title}
                 </div>
-                <div className={cn("w-px self-stretch border-r", borderColor)} />
-            </div>
+            )}
 
-            {/* Bottom Border */}
-            <div className="flex items-center w-full overflow-hidden select-none pointer-events-none mt-[-1px]">
-                <span className={cn("font-mono text-[10px]", borderColor.replace("border-", "text-"))}>╚</span>
-                <div className={cn("flex-grow border-b", borderColor)} style={{ borderBottomWidth: '1px' }} />
-                {showHandle && (
-                    <span className={cn("font-mono text-[10px] mx-1 px-1", borderColor.replace("border-", "text-"))}>══[ DRAG_UI ]══</span>
-                )}
-                <span className={cn("font-mono text-[10px]", borderColor.replace("border-", "text-"))}>╝</span>
-            </div>
+            {children}
+
+            {showHandle && (
+                <span className="pointer-events-none absolute bottom-3 right-5 select-none font-mono text-[10px] leading-none text-muted-3">
+                    ──
+                </span>
+            )}
         </div>
     );
 }

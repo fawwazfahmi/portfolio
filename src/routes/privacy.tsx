@@ -11,7 +11,7 @@ export const Route = createFileRoute("/privacy")({
     const { meta } = seo({
       title: "Privacy Policy | Fawwaz Fahmi",
       description:
-        "Privacy policy for fawwaz.fun - Learn how we collect, use, and protect your data.",
+        "Privacy policy for wazfahmi.site - Learn how we collect, use, and protect your data.",
       url: "/privacy",
     });
     return {
@@ -26,7 +26,7 @@ function Privacy() {
   const lastUpdated = "January 2025";
 
   return (
-    <div className="pt-24 min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <main className="px-6 lg:px-[20vw] py-16">
         {/* Back Link */}
         <FadeIn>
@@ -57,7 +57,7 @@ function Privacy() {
                   {">>"} INTRODUCTION
                 </h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Welcome to fawwaz.fun. I respect your privacy and am committed
+                  Welcome to wazfahmi.site. I respect your privacy and am committed
                   to protecting any personal data you share with me. This
                   privacy policy explains how I collect, use, and safeguard your
                   information when you visit my portfolio website.

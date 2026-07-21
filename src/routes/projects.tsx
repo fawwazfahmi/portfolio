@@ -31,7 +31,7 @@ function Projects() {
     const [figmaModal, setFigmaModal] = useState<{ url: string; title: string } | null>(null);
 
     return (
-        <div className="pt-24 min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             {/* Figma Modal */}
             {figmaModal && (
                 <div
@@ -87,6 +87,7 @@ function Projects() {
                         return (
                             <FadeIn key={project.title} delay={idx * 100}>
                                 <AsciiFrame
+                                    tint={idx}
                                     title={`PRJ.${String(idx + 1).padStart(2, "0")}`}
                                     className="bg-background group/project hover:border-pink-500/30 active:border-pink-500/30 transition-colors"
                                 >

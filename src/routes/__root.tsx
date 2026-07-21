@@ -31,14 +31,16 @@ export const Route = createRootRoute({
       ],
       links: [
         { rel: 'stylesheet', href: appCss },
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=2' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png?v=2' },
+        { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png?v=2' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=2' },
         { rel: 'manifest', href: '/site.webmanifest' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous' },
-        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@300;400;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap' },
+        // Fonts are self-hosted from /public/fonts (declared in app.css) — no
+        // third-party font CDN. Preload the two faces used above the fold.
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/space-grotesk-var-latin.woff2', crossOrigin: 'anonymous' },
+        { rel: 'preload', as: 'font', type: 'font/woff2', href: '/fonts/ibm-plex-mono-400-latin.woff2', crossOrigin: 'anonymous' },
         // hreflang for bilingual support
         { rel: 'alternate', hrefLang: 'en', href: SITE_URL },
         { rel: 'alternate', hrefLang: 'ms', href: SITE_URL },
@@ -83,19 +85,19 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <LanguageProvider>
             {/* Skip Link for Accessibility */}
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-pink-500 focus:text-white focus:font-press-start focus:text-xs"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-paper"
             >
               Skip to main content
             </a>
-            <div className="relative min-h-screen flex flex-col font-noto-sans scanlines">
+            <div className="relative min-h-screen flex flex-col font-mono bg-paper text-ink">
               <Navbar />
               <main id="main-content" className="flex-1">
                 {children}

@@ -17,16 +17,16 @@ export function LanguageToggle({ variant = "icon", className, showLabels = false
             <button
                 onClick={toggleLanguage}
                 className={cn(
-                    "flex items-center gap-2 font-press-start text-[8px] text-muted-foreground hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms]",
+                    "flex items-center gap-1.5 font-mono text-[13px] tracking-[0.02em] text-muted transition-colors hover:text-ink",
                     className
                 )}
                 title={language === "en" ? "Tukar ke Bahasa Melayu" : "Switch to English"}
             >
-                <span className={cn(language === "en" && "text-pink-500")}>EN</span>
-                <span className="text-foreground/30">|</span>
-                <span className={cn(language === "my" && "text-pink-500")}>MY</span>
+                <span className={cn(language === "en" ? "text-accent" : "text-muted-3")}>EN</span>
+                <span className="text-line-strong">/</span>
+                <span className={cn(language === "my" ? "text-accent" : "text-muted-3")}>MY</span>
                 {showLabels && (
-                    <span className="text-muted-foreground/50 ml-2">
+                    <span className="ml-2 text-muted-3">
                         {language === "en" ? "Language" : "Bahasa"}
                     </span>
                 )}
@@ -39,7 +39,7 @@ export function LanguageToggle({ variant = "icon", className, showLabels = false
             <button
                 onClick={toggleLanguage}
                 className={cn(
-                    "p-2 font-press-start text-[10px] bg-foreground text-background hover:bg-pink-500 hover:text-white active:bg-pink-500 active:text-white transition-all duration-[250ms] hover-glitch",
+                    "rounded-[5px] border border-line-strong px-2 py-1 font-mono text-[11px] tracking-[0.12em] text-muted transition-colors hover:bg-band hover:text-ink",
                     className
                 )}
                 title={language === "en" ? "Tukar ke Bahasa Melayu" : "Switch to English"}
@@ -54,13 +54,13 @@ export function LanguageToggle({ variant = "icon", className, showLabels = false
         <button
             onClick={toggleLanguage}
             className={cn(
-                "p-2 text-muted-foreground hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms] flex items-center gap-1.5",
+                "flex items-center gap-1.5 p-2 text-muted transition-colors hover:text-ink",
                 className
             )}
             title={language === "en" ? "Tukar ke Bahasa Melayu" : "Switch to English"}
         >
             <Languages className="w-4 h-4" />
-            <span className="font-press-start text-[8px]">{language.toUpperCase()}</span>
+            <span className="font-mono text-[11px] tracking-[0.12em]">{language.toUpperCase()}</span>
         </button>
     );
 }

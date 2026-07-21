@@ -40,7 +40,7 @@ function About() {
     };
 
     return (
-        <div className="pt-24 min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             <main className="px-6 lg:px-[20vw] py-16">
                 {/* Profile + System Overview - same row */}
                 <div className="flex flex-col lg:flex-row gap-8 mb-16">

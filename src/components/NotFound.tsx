@@ -4,7 +4,7 @@ import FadeIn from './FadeIn'
 
 export function NotFound({ children }: { children?: React.ReactNode }) {
     return (
-        <div className="pt-24 min-h-screen bg-background flex items-center justify-center px-6">
+        <div className="min-h-screen bg-background flex items-center justify-center px-6">
             <FadeIn>
                 <AsciiFrame title="ERR.404" className="max-w-lg bg-background">
                     <div className="p-8 text-center space-y-6">

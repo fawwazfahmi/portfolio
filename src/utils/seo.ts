@@ -1,4 +1,7 @@
-const SITE_URL = 'https://fawwaz.fun';
+// The portfolio moved to its own subdomain on 21 Jul 2026 — the apex (wazfahmi.site)
+// now serves the Tuju studio site. Pointing canonicals at the apex would tell Google
+// this content belongs to a page with entirely different content.
+const SITE_URL = 'https://portfolio.wazfahmi.site';
 
 export const seo = ({
   title,

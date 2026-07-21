@@ -48,20 +48,23 @@ const FadeIn: React.FC<FadeInProps> = ({
     const getTranslation = () => {
         if (isVisible) return "translate-x-0 translate-y-0";
         switch (direction) {
-            case "up": return "translate-y-12";
-            case "down": return "-translate-y-12";
-            case "left": return "translate-x-12";
-            case "right": return "-translate-x-12";
-            default: return "translate-y-12";
+            case "up": return "translate-y-5";
+            case "down": return "-translate-y-5";
+            case "left": return "translate-x-5";
+            case "right": return "-translate-x-5";
+            default: return "translate-y-5";
         }
     };
 
     return (
         <div
             className={cn(
-                "transition-all duration-[800ms] ease-out-back",
-                isVisible ? "opacity-100 scale-100" : "opacity-0 scale-95",
+                // Calm, editorial entrance: a short rise + fade, no springy scale.
+                "transition-all duration-[600ms] ease-out",
+                isVisible ? "opacity-100" : "opacity-0",
                 getTranslation(),
+                // Readers who ask for less motion get the final state immediately.
+                "motion-reduce:translate-x-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none",
                 className
             )}
             style={{ transitionDelay: isVisible ? `${delay}ms` : "0ms" }}

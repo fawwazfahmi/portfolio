@@ -6,6 +6,12 @@ export type Project = {
   services: string[];
   stack: string[];
   featured: boolean;
+  /**
+   * Optional pill rendered next to the project's `PRJ.0X` marker on the home
+   * page, e.g. `{ en: "NEW · 2026", my: "BARU · 2026" }`. Left unset until
+   * there is a real date/status to advertise.
+   */
+  tag?: { en: string; my: string };
   coverImage?: string | null;
   points?: { en: string[]; my: string[] };
   figmaUrl?: string | null;

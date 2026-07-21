@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fawwaz.fun/sitemap.xml
+# Framework demo routes — not real content.
+Disallow: /posts
+Disallow: /users
+Disallow: /deferred
+
+Sitemap: https://portfolio.wazfahmi.site/sitemap.xml

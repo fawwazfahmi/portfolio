@@ -30,7 +30,7 @@ function Blog() {
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
     return (
-        <div className="pt-24 min-h-screen bg-background">
+        <div className="min-h-screen bg-background">
             <main className="px-6 lg:px-[20vw] py-16">
                 <SectionHeader
                     title={t("section.blog")}
@@ -44,7 +44,7 @@ function Blog() {
                         return (
                             <FadeIn key={post.id} delay={idx * 100}>
                                 <Link to="/blog/$slug" params={{ slug: post.slug }} className="group block h-full">
-                                    <AsciiFrame title={`POST.${post.id}`} className="h-full bg-background flex flex-col group-hover:border-pink-500/50 group-active:border-pink-500/50 transition-colors">
+                                    <AsciiFrame title={`POST.${post.id}`} tint={idx} className="h-full bg-background flex flex-col group-hover:border-pink-500/50 group-active:border-pink-500/50 transition-colors">
                                         {post.image && (
                                             <div className="p-2 pb-0">
                                                 <div className="aspect-video relative overflow-hidden bg-zinc-800 border border-foreground/10">

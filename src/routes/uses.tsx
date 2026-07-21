@@ -56,7 +56,7 @@ function Uses() {
     const t = (key: Parameters<typeof getTranslation>[1]) => getTranslation(language, key);
 
     return (
-        <div className="pt-24 min-h-screen bg-background text-foreground">
+        <div className="min-h-screen bg-background text-foreground">
             <main className="px-6 lg:px-[20vw] py-16">
                 <SectionHeader
                     title={t("section.uses")}
@@ -77,7 +77,7 @@ function Uses() {
                         const localized = getLocalizedUsesCategory(category, language);
                         return (
                             <FadeIn key={localized.title} delay={idx * 150} direction="left">
-                                <AsciiFrame title={localized.title} className="bg-background">
+                                <AsciiFrame title={localized.title} tint={idx} className="bg-background">
                                     <ul className="p-8 space-y-4 font-mono">
                                         {localized.items.map((item, i) => (
                                             <li key={i} className="flex gap-4 text-sm group">

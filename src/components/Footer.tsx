@@ -1,17 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { Separator } from "./ui/separator";
 import { useLanguage } from "~/context/LanguageContext";
 import { getTranslation } from "~/lib/translations";
-import { ToggleGroup } from "./ToggleButtons";
-import { Linkedin } from "lucide-react";
+import { LanguageToggle } from "./ToggleButtons";
+import { email as contactEmail } from "~/lib/constants";
+import { ChevronRight, Linkedin, Mail } from "lucide-react";
 import { SiGithub, SiInstagram } from "@icons-pack/react-simple-icons";
 
 const footerLinks = [
-    { labelKey: "nav.home", to: "/" },
     { labelKey: "nav.about", to: "/about" },
     { labelKey: "nav.projects", to: "/projects" },
     { labelKey: "nav.blog", to: "/blog" },
     { labelKey: "nav.uses", to: "/uses" },
+] as const;
+
+const socials = [
+    { label: "LinkedIn", href: "https://linkedin.com/in/fwzfhmy", Icon: Linkedin },
+    { label: "GitHub", href: "https://github.com/fawwazfahmi", Icon: SiGithub },
+    { label: "Instagram", href: "https://instagram.com/wxziee", Icon: SiInstagram },
 ] as const;
 
 export default function Footer() {
@@ -19,93 +24,99 @@ export default function Footer() {
     const t = (key: string) => getTranslation(language, key as any);
 
     return (
-        <footer className="w-full bg-zinc-800 pt-16 pb-8 border-t border-zinc-700 mt-32">
-            <div className="max-w-screen-xl mx-auto px-6">
-                {/* ASCII Decorative Divider */}
-                <div className="flex flex-col items-center mb-12 select-none pointer-events-none opacity-40">
-                    <div className="font-mono text-[10px] leading-tight text-center text-zinc-500">
-                        {`╔═══════════════════════════════════════════════════════════════════════════╗`}
-                        <br />
-                        {`║     < FWZ.Portfolio / System.Status: Running / Environment: Modern >      ║`}
-                        <br />
-                        {`╚═══════════════════════════════════════════════════════════════════════════╝`}
+        <footer className="w-full border-t border-line bg-band">
+            {/* Dashed machine-status strip */}
+            <div className="border-b border-dashed border-line-strong px-5 py-3 text-center font-mono text-[11px] tracking-[0.08em] text-muted-2">
+                {t("footer.status")}
+            </div>
+
+            <div className="mx-auto max-w-[1120px] px-[22px] pt-12 pb-[22px] nav:px-10">
+                <div className="grid grid-cols-1 gap-10 nav:grid-cols-[1.4fr_1fr_1fr]">
+                    {/* Brand */}
+                    <div>
+                        <div className="flex items-center gap-2.5">
+                            <span
+                                aria-hidden="true"
+                                className="blink-dot h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_rgba(63,125,90,0.7)]"
+                            />
+                            <span className="font-term text-[17px] font-bold text-ink">
+                                wazfahmi<span className="text-accent">.</span>
+                            </span>
+                        </div>
+
+                        <p className="mt-4 max-w-[300px] font-mono text-[13px] leading-[1.7] text-muted">
+                            {t("footer.blurb")}
+                        </p>
+
+                        <Link
+                            to="/"
+                            hash="contact-me"
+                            className="mt-[18px] inline-flex items-center gap-2 font-mono text-xs text-accent no-underline hover:text-accent-dark"
+                        >
+                            <ChevronRight className="h-3 w-3" aria-hidden="true" />
+                            {t("footer.availableCta")}
+                        </Link>
+                    </div>
+
+                    {/* Sitemap */}
+                    <nav aria-label="Footer">
+                        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-2">
+                            {t("footer.sitemap")}
+                        </h2>
+                        <ul className="mt-4 flex flex-col gap-[11px] font-mono text-[13px]">
+                            {footerLinks.map(({ labelKey, to }) => (
+                                <li key={to}>
+                                    <Link to={to} className="text-muted no-underline transition-colors hover:text-ink">
+                                        {t(labelKey).toLowerCase()}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
+                    {/* Elsewhere */}
+                    <div>
+                        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-2">
+                            {t("footer.elsewhere")}
+                        </h2>
+                        <ul className="mt-4 flex flex-col gap-[11px] font-mono text-[13px]">
+                            {socials.map(({ label, href, Icon }) => (
+                                <li key={label}>
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2.5 text-muted no-underline transition-colors hover:text-ink"
+                                    >
+                                        <Icon size={16} className="text-accent" aria-hidden="true" />
+                                        {label}
+                                    </a>
+                                </li>
+                            ))}
+                            <li>
+                                <a
+                                    href={`mailto:${contactEmail}`}
+                                    className="inline-flex items-center gap-2.5 text-muted no-underline transition-colors hover:text-ink"
+                                >
+                                    <Mail size={16} className="text-accent" aria-hidden="true" />
+                                    Email
+                                </a>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <div className="flex flex-col items-center">
-                    {/* Logo */}
-                    <Link to="/" className="group mb-8">
-                        <div className="font-press-start text-xl text-zinc-100 font-bold hover:scale-105 transition-transform">
-                            {"<FWZ/>"}
-                        </div>
+                <div className="mt-10 flex flex-col flex-wrap items-start gap-2.5 border-t border-line pt-5 nav:flex-row nav:items-center nav:gap-4">
+                    <span className="font-mono text-xs text-muted-2">
+                        © {new Date().getFullYear()} Fawwaz Fahmi. {t("footer.copyright")}
+                    </span>
+                    <Link to="/privacy" className="font-mono text-xs text-muted-2 no-underline hover:text-ink">
+                        {t("footer.privacy")}
                     </Link>
-
-                    {/* Links */}
-                    <ul className="flex flex-wrap justify-center items-center gap-6 mb-8">
-                        {footerLinks.map(({ labelKey, to }) => (
-                            <li key={labelKey}>
-                                <Link
-                                    to={to}
-                                    className="font-press-start text-[10px] tracking-tight text-zinc-400 hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms] relative group"
-                                >
-                                    {`[ ${t(labelKey).toUpperCase()} ]`}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-
-                    {/* Toggles */}
-                    <div className="flex justify-center mb-8">
-                        <ToggleGroup />
-                    </div>
-
-                    <Separator className="bg-zinc-700 mb-8" />
-
-                    {/* Bottom Bar */}
-                    <div className="w-full flex flex-col sm:flex-row justify-between items-center gap-6">
-                        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-                            <p className="text-zinc-400 font-mono text-sm">
-                                &copy; {new Date().getFullYear()} <span className="font-bold text-zinc-100">Fawwaz Fahmi</span>. {t("footer.copyright")}
-                            </p>
-                            <Link
-                                to="/privacy"
-                                className="text-zinc-500 font-mono text-xs hover:text-pink-500 active:text-pink-500 transition-colors"
-                            >
-                                Privacy Policy
-                            </Link>
-                        </div>
-
-                        <div className="flex items-center gap-4">
-                            <a
-                                href="https://linkedin.com/in/fwzfhmy"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-zinc-400 hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms]"
-                            >
-                                <Linkedin size={20} />
-                            </a>
-                            <a
-                                href="https://github.com/fawwazfahmi"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-zinc-400 hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms]"
-                            >
-                                <SiGithub size={20} />
-                            </a>
-                            <a
-                                href="https://instagram.com/wxziee"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-zinc-400 hover:text-pink-500 active:text-pink-500 transition-colors duration-[250ms]"
-                            >
-                                <SiInstagram size={20} />
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="mt-8 text-center text-[10px] font-mono text-zinc-600">
-                        [ LOG: CONNECTION_STABLE | FRAMEWORK: TANSTACK_START | STYLE: ASCII_FLAIR ]
-                    </div>
+                    <LanguageToggle variant="text" className="text-xs" />
+                    <span className="font-mono text-[11px] tracking-[0.06em] text-muted-3 nav:ml-auto">
+                        {t("footer.builtIn")}
+                    </span>
                 </div>
             </div>
         </footer>
