@@ -16,6 +16,12 @@ const slowServerFn = createServerFn({ method: 'GET' })
   })
 
 export const Route = createFileRoute('/deferred')({
+  head: () => ({
+    // TanStack scaffolding route, not real content. Cloudflare serves a managed
+    // robots.txt for this zone which overrides ours, so noindex must be a meta tag.
+    meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+  }),
+
   loader: async () => {
     return {
       deferredStuff: new Promise<string>((r) =>

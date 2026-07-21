@@ -2,6 +2,12 @@ import { Link, Outlet, createFileRoute } from '@tanstack/react-router'
 import { fetchPosts } from '../utils/posts'
 
 export const Route = createFileRoute('/posts')({
+  head: () => ({
+    // TanStack scaffolding route, not real content. Cloudflare serves a managed
+    // robots.txt for this zone which overrides ours, so noindex must be a meta tag.
+    meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+  }),
+
   loader: async () => fetchPosts(),
   component: PostsComponent,
 })

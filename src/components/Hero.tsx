@@ -199,7 +199,7 @@ export default function Hero() {
             <HeroDotField />
 
             <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-14 nav:grid-cols-[1.05fr_0.95fr]">
-                <div>
+                <div className="min-w-0">
                     <FadeIn>
                         <div className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-[#e8e4da] px-[13px] py-1.5">
                             <span
@@ -253,7 +253,7 @@ export default function Hero() {
                     </FadeIn>
                 </div>
 
-                <FadeIn delay={240}>
+                <FadeIn delay={240} className="min-w-0">
                     <TerminalCard />
                 </FadeIn>
             </div>

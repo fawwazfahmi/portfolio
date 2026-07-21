@@ -17,6 +17,9 @@ export const seo = ({
   url?: string
 }) => {
   const fullUrl = url ? `${SITE_URL}${url}` : SITE_URL;
+  // Every page gets a share image unless one is passed explicitly — without it,
+  // links shared on WhatsApp or LinkedIn render as bare text.
+  const shareImage = image ?? `${SITE_URL}/og.png`;
 
   // TanStack Start expects title inside meta array as { title: '...' }
   const meta = [
@@ -31,15 +34,14 @@ export const seo = ({
     { property: 'og:site_name', content: 'Fawwaz Fahmi' },
     { property: 'og:locale', content: 'en_US' },
     // Twitter Card (basic, no creator/site)
-    { name: 'twitter:card', content: image ? 'summary_large_image' : 'summary' },
+    { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: title },
     { name: 'twitter:description', content: description },
-    ...(image
-      ? [
-          { property: 'og:image', content: image },
-          { name: 'twitter:image', content: image },
-        ]
-      : []),
+    { property: 'og:image', content: shareImage },
+    { property: 'og:image:width', content: '1200' },
+    { property: 'og:image:height', content: '630' },
+    { property: 'og:image:alt', content: title },
+    { name: 'twitter:image', content: shareImage },
   ].filter(tag => 'title' in tag || tag.content !== undefined)
 
   return { meta }
