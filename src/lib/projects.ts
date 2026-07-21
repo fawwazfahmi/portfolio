@@ -20,6 +20,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Meowtrix — Youmi Web & LMS",
+    description: {
+      en: "The web extension of Youmi Mandarin Centre's scheduling app — plus a Google Classroom-style learning platform. Assignments, submissions, grading, class materials, and announcements, all powered by a self-hosted Node.js API so teachers and parents can work from any browser. No app required, and room to keep growing with everything the web opens up.",
+      my: "Sambungan web untuk app penjadualan Youmi Mandarin Centre — berserta platform pembelajaran ala Google Classroom. Tugasan, penghantaran, pemarkahan, bahan kelas, dan pengumuman, semuanya dikuasakan API Node.js sendiri supaya cikgu dan ibu bapa boleh guna dari mana-mana pelayar. Tanpa perlu app, dan ada ruang untuk terus berkembang.",
+    },
+    services: ["Web Apps", "System Integrations"],
+    stack: ["React", "TypeScript", "TanStack", "Tailwind CSS", "Node JS", "Firebase", "Docker"],
+    featured: true,
+    tag: { en: "NEW · 2026", my: "BARU · 2026" },
+    points: {
+      en: [
+        "Web extension of the Youmi scheduling app, so teachers and parents can work from any browser with no app install.",
+        "Google Classroom-style LMS per subject: assignments, submissions, grading, class materials, and announcements.",
+        "Self-hosted Node.js API in front of Firebase, so access rules live in one place instead of being repeated in each client.",
+        "Role-based access across admin, teacher, student and finance views.",
+        "Shares a real-time data layer with the mobile apps, so web and mobile always show the same timetable.",
+      ],
+      my: [
+        "Sambungan web untuk app penjadualan Youmi, jadi cikgu dan ibu bapa boleh guna dari mana-mana pelayar tanpa pasang app.",
+        "LMS ala Google Classroom untuk setiap subjek: tugasan, penghantaran, pemarkahan, bahan kelas, dan pengumuman.",
+        "API Node.js sendiri di hadapan Firebase, jadi peraturan akses berada di satu tempat dan bukan diulang dalam setiap klien.",
+        "Akses ikut peranan merangkumi paparan admin, cikgu, pelajar dan kewangan.",
+        "Kongsi lapisan data masa nyata dengan app mobile, jadi web dan mobile sentiasa papar jadual yang sama.",
+      ],
+    },
+  },
+  {
     title: "Youmi Mandarin Scheduling App",
     description: {
       en: "A Mandarin tutoring company was drowning in scheduling spreadsheets. Built them an app: parents book classes, teachers accept jobs, admins approve. Now live on iOS and Android.",
