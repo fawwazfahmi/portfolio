@@ -22,7 +22,8 @@ export const personSchema = {
     ],
     address: {
         "@type": "PostalAddress",
-        addressLocality: "Kuala Lumpur",
+        addressLocality: "Shah Alam",
+        addressRegion: "Selangor",
         addressCountry: "MY",
     },
 };

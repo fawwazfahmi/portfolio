@@ -22,7 +22,7 @@ export const Route = createRootRoute({
   head: () => {
     const { meta } = seo({
       title: 'Fawwaz Fahmi | Freelance Developer in Malaysia',
-      description: 'Freelance developer building mobile apps and websites for startups and small businesses. Based in Kuala Lumpur.',
+      description: 'Freelance developer building mobile apps and websites for startups and small businesses. Based in Shah Alam, Selangor.',
     });
     return {
       meta: [

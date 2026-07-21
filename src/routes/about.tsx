@@ -17,9 +17,9 @@ import { seo, canonicalLink } from "~/utils/seo";
 export const Route = createFileRoute("/about")({
     head: () => {
         const { meta } = seo({
-            title: "About Fawwaz Fahmi | Developer in KL",
+            title: "About Fawwaz Fahmi | Developer in Shah Alam",
             description: "From 3D design to video production to coding. I build scheduling apps, booking systems, and business tools for Malaysian companies. See my work history and tech stack.",
-            keywords: "fawwaz fahmi, developer kuala lumpur, software engineer malaysia, flutter developer, react developer",
+            keywords: "fawwaz fahmi, developer shah alam, developer selangor, software engineer malaysia, flutter developer, react developer",
             url: "/about",
         });
         return {
