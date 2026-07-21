@@ -22,14 +22,14 @@ export const experiences: Experience[] = [
             my: "Bekerja Sendiri",
         },
         period: {
-            en: "Freelance | June 2020 - Present",
-            my: "Freelance | Jun 2020 - Kini",
+            en: "2020 \u2014 Now",
+            my: "2020 \u2014 Kini",
         },
         description: {
-            en: "Built 7+ apps for clients in education, healthcare, and services. Scheduling systems, learning platforms, job matching apps. Most projects: idea to App Store in 6-8 weeks.",
+            en: "Built 8+ apps across education, healthcare, and services \u2014 scheduling systems, learning platforms, job-matching apps. Most go from idea to App Store in 6\u20138 weeks with real-time sync, auth, and push baked in.",
             my: "Bina 7+ aplikasi untuk pelanggan dalam pendidikan, kesihatan, dan perkhidmatan. Sistem penjadualan, platform pembelajaran, aplikasi pemadanan kerja. Kebanyakan projek: dari idea ke App Store dalam 6-8 minggu.",
         },
-        technologies: ["Next.JS", "React", "Flutter", "Firebase", "Laravel", "PHP"],
+        technologies: ["Next.js", "React", "Flutter", "Firebase", "Laravel", "PHP"],
         highlights: {
             en: [
                 "Built **YOUMI scheduling app** with automated class requests, admin approval workflows, multi-user profiles, and in-app chat. Live on iOS and Android.",
@@ -52,7 +52,7 @@ export const experiences: Experience[] = [
     {
         id: "mjiit",
         title: {
-            en: "Research Assistant - Fullstack Developer",
+            en: "Research Assistant \u2014 Fullstack",
             my: "Pembantu Penyelidik - Pembangun Fullstack",
         },
         company: {
@@ -60,11 +60,11 @@ export const experiences: Experience[] = [
             my: "MJIIT, UTM",
         },
         period: {
-            en: "Part-time | April - June 2020",
-            my: "Part-time | April - Jun 2020",
+            en: "2020",
+            my: "2020",
         },
         description: {
-            en: "Built billing and inventory systems that replaced manual paperwork. Automated delivery note printing cut shipping errors.",
+            en: "Built billing and inventory systems that replaced manual paperwork. Automated delivery-note printing cut shipping errors, and invoicing finally tracked what was paid vs. pending.",
             my: "Bina sistem bil dan inventori yang gantikan kerja manual. Automasi cetak nota penghantaran kurangkan kesilapan shipping.",
         },
         technologies: ["Laravel", "PHP", "JavaScript", "MySQL", "PHPMyAdmin"],
@@ -92,11 +92,11 @@ export const experiences: Experience[] = [
             my: "Lunalulu Ventures",
         },
         period: {
-            en: "Internship | 2019",
-            my: "Latihan Industri | 2019",
+            en: "2019",
+            my: "2019",
         },
         description: {
-            en: "First real project. Built a customer management system from scratch - database, frontend, documentation.",
+            en: "First real project. Built a customer management system from scratch \u2014 database schema, SQL queries, frontend, and full documentation, then presented it for FYP evaluation.",
             my: "Projek pertama sebenar. Bina sistem pengurusan pelanggan dari scratch - database, frontend, dokumentasi.",
         },
         technologies: ["PHP", "HTML", "JavaScript", "MySQL", "PHPMyAdmin"],

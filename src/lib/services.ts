@@ -16,8 +16,8 @@ export const services: Service[] = [
             my: "Aplikasi Web",
         },
         description: {
-            en: "Custom websites and web apps. Dashboards, admin panels, customer portals. Fast, reliable, easy to update.",
-            my: "Laman web dan aplikasi web khas. Dashboard, panel admin, portal pelanggan. Laju, stabil, senang dikemas kini.",
+            en: "Custom dashboards, admin panels, and customer portals built with React and Next.js. Fast, reliable, and easy to update long after launch.",
+            my: "Dashboard khas, panel admin, dan portal pelanggan dibina dengan React dan Next.js. Laju, stabil, dan senang dikemas kini lama selepas dilancarkan.",
         },
         icon: AppWindow,
     },
@@ -28,7 +28,7 @@ export const services: Service[] = [
             my: "Laman Utama",
         },
         description: {
-            en: "One-page sites that load fast. Perfect for product launches, promos, and first impressions.",
+            en: "One-page sites that load fast and convert. Built for product launches, promos, and strong first impressions.",
             my: "Laman satu halaman yang load laju. Sesuai untuk pelancaran produk, promosi, dan first impression.",
         },
         icon: Layout,
@@ -40,7 +40,7 @@ export const services: Service[] = [
             my: "Aplikasi Telefon",
         },
         description: {
-            en: "Apps for iPhone and Android. One codebase, both platforms. From booking systems to scheduling tools.",
+            en: "Native-quality iOS and Android apps from one Flutter codebase. Booking systems, scheduling tools, anything your customers keep in their pocket.",
             my: "Aplikasi untuk iPhone dan Android. Satu kod, dua platform. Dari sistem tempahan hingga alat penjadualan.",
         },
         icon: Smartphone,
@@ -52,7 +52,7 @@ export const services: Service[] = [
             my: "Integrasi Sistem",
         },
         description: {
-            en: "Connect your app to payment gateways, databases, or any third-party service your business uses.",
+            en: "Wire your app to payment gateways, databases, or any third-party service your business already depends on.",
             my: "Sambungkan aplikasi anda ke payment gateway, database, atau mana-mana servis yang perniagaan anda guna.",
         },
         icon: Plug,

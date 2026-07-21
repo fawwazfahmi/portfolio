@@ -25,8 +25,8 @@ export const projects: Project[] = [
       en: "The web extension of Youmi Mandarin Centre's scheduling app — plus a Google Classroom-style learning platform. Assignments, submissions, grading, class materials, and announcements, all powered by a self-hosted Node.js API so teachers and parents can work from any browser. No app required, and room to keep growing with everything the web opens up.",
       my: "Sambungan web untuk app penjadualan Youmi Mandarin Centre — berserta platform pembelajaran ala Google Classroom. Tugasan, penghantaran, pemarkahan, bahan kelas, dan pengumuman, semuanya dikuasakan API Node.js sendiri supaya cikgu dan ibu bapa boleh guna dari mana-mana pelayar. Tanpa perlu app, dan ada ruang untuk terus berkembang.",
     },
-    services: ["Web Apps", "System Integrations"],
-    stack: ["React", "TypeScript", "TanStack", "Tailwind CSS", "Node JS", "Firebase", "Docker"],
+    services: ["Web + LMS", "Web Apps", "System Integrations"],
+    stack: ["React", "TypeScript", "TanStack", "Tailwind", "Node.js", "Firebase", "Docker"],
     featured: true,
     tag: { en: "NEW · 2026", my: "BARU · 2026" },
     points: {
@@ -47,13 +47,13 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Youmi Mandarin Scheduling App",
+    title: "Youmi \u2014 Mandarin Scheduling",
     description: {
-      en: "A Mandarin tutoring company was drowning in scheduling spreadsheets. Built them an app: parents book classes, teachers accept jobs, admins approve. Now live on iOS and Android.",
+      en: "A tutoring company was drowning in scheduling spreadsheets. Now parents book classes, teachers accept jobs, admins approve \u2014 automatically. Live on iOS + Android.",
       my: "Syarikat tuisyen Mandarin tenggelam dalam spreadsheet penjadualan. Bina untuk mereka satu app: ibu bapa tempah kelas, cikgu terima kerja, admin approve. Kini live di iOS dan Android.",
     },
-    services: ["Mobile Apps", "Custom Integrations"],
-    stack: ["Flutter", "Firebase", "Node JS"],
+    services: ["Mobile", "Mobile Apps", "Custom Integrations"],
+    stack: ["Flutter", "Firebase", "Node.js"],
     featured: true,
     points: {
       en: [
@@ -78,13 +78,13 @@ export const projects: Project[] = [
     coverImage: "/images/youmi.svg",
   },
   {
-    title: "University Summons App with NFC",
+    title: "University Summons + NFC",
     description: {
-      en: "Students tap their NFC card, see their fines, pay on the spot. No more queuing at the security office. Built for a university to speed up summons processing.",
+      en: "Students tap their NFC card, see their fines, pay on the spot \u2014 no more queuing at the security office. Built to speed up summons processing campus-wide.",
       my: "Pelajar tap kad NFC mereka, nampak saman mereka, bayar terus. Takde lagi beratur di pejabat keselamatan. Dibina untuk universiti untuk percepatkan proses saman.",
     },
-    services: ["Mobile Apps", "Custom Integrations"],
-    stack: ["Flutter", "Firebase", "Node Js", "NFC"],
+    services: ["Mobile + NFC", "Mobile Apps", "Custom Integrations"],
+    stack: ["Flutter", "Firebase", "Node.js", "NFC"],
     featured: true,
     points: {
       en: [
@@ -135,7 +135,7 @@ export const projects: Project[] = [
       en: "Think Grab, but for part-time gigs. Workers browse available jobs, apply, track status. Admins review and assign. Built as an FYP project for a Polytechnic student.",
       my: "Macam Grab, tapi untuk kerja part-time. Pekerja browse kerja tersedia, mohon, track status. Admin review dan assign. Dibina sebagai projek FYP untuk pelajar Politeknik.",
     },
-    services: ["Mobile Apps", "Custom Integrations"],
+    services: ["Mobile", "Mobile Apps", "Custom Integrations"],
     stack: ["Flutter", "Firebase", "Dart"],
     featured: false,
     points: {
@@ -163,7 +163,7 @@ export const projects: Project[] = [
       en: "Simple learning app for kids. Teachers upload lessons and quizzes, students complete them on their phones. No complicated features - just what a small tuition center needs.",
       my: "App pembelajaran ringkas untuk kanak-kanak. Cikgu upload lesson dan kuiz, pelajar selesaikan dalam telefon. Takde ciri complicated - cuma apa yang pusat tuisyen kecil perlukan.",
     },
-    services: ["Mobile Apps", "Custom Integrations"],
+    services: ["Mobile", "Mobile Apps", "Custom Integrations"],
     stack: ["Flutter", "Firebase", "Dart"],
     featured: false,
     points: {
